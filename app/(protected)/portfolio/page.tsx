@@ -9,7 +9,7 @@ const mockHoldings = [
   {
     id: "1",
     creator: "Emma Davis",
-    category: "Digital Art",
+    category: "الفن الرقمي",
     tokens: 100,
     avgPrice: "$2.20",
     currentPrice: "$2.45",
@@ -22,7 +22,7 @@ const mockHoldings = [
   {
     id: "2",
     creator: "Jordan Lee",
-    category: "Music Production",
+    category: "إنتاج موسيقي",
     tokens: 50,
     avgPrice: "$2.85",
     currentPrice: "$3.12",
@@ -35,7 +35,7 @@ const mockHoldings = [
   {
     id: "3",
     creator: "Priya Patel",
-    category: "Content Creation",
+    category: "صناعة المحتوى",
     tokens: 75,
     avgPrice: "$1.95",
     currentPrice: "$1.89",
@@ -48,7 +48,7 @@ const mockHoldings = [
   {
     id: "4",
     creator: "Marcus Rodriguez",
-    category: "Gaming",
+    category: "الألعاب",
     tokens: 25,
     avgPrice: "$4.20",
     currentPrice: "$4.67",
@@ -82,10 +82,10 @@ export default function PortfolioPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
-            Portfolio
+            المحفظة
           </h1>
           <p className="text-zinc-500 mt-1">
-            Track your investments and performance.
+            تابع استثماراتك وأداءك.
           </p>
         </div>
       </div>
@@ -93,7 +93,7 @@ export default function PortfolioPage() {
       {/* Portfolio Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <ChartContainer
-          title="Total Portfolio Value"
+          title="إجمالي قيمة المحفظة"
           value={`$${totalValue.toFixed(2)}`}
           change={`${totalPnL >= 0 ? '+' : ''}$${totalPnL.toFixed(2)} (${totalPnLPercent}%)`}
           changeType={totalPnL >= 0 ? "positive" : "negative"}
@@ -102,16 +102,16 @@ export default function PortfolioPage() {
         </ChartContainer>
 
         <ChartContainer
-          title="Today's Change"
+          title="تغيّر اليوم"
           value="+2.4%"
-          change="+1.2% from yesterday"
+          change="+1.2% منذ أمس"
           changeType="positive"
         />
 
         <ChartContainer
-          title="Best Performer"
+          title="الأفضل أداءً"
           value="Marcus Rodriguez"
-          change="+12.2% this month"
+          change="+12.2% هذا الشهر"
           changeType="positive"
         />
       </div>
@@ -157,25 +157,25 @@ export default function PortfolioPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-zinc-200 bg-zinc-50/50">
-                <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Creator
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Tokens
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                  Avg Price
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                  متوسط السعر
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                  Current Price
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                  السعر الحالي
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Value
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   P&L
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Actions
                 </th>
               </tr>
@@ -196,19 +196,19 @@ export default function PortfolioPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="font-medium text-zinc-900">{holding.tokens}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="text-zinc-600">{holding.avgPrice}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="font-medium text-zinc-900">{holding.currentPrice}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="font-medium text-zinc-900">{holding.value}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <div className="flex items-center justify-end gap-1">
                       {holding.pnlType === "positive" ? (
                         <ArrowUpRight className="h-4 w-4 text-green-600" />
@@ -220,7 +220,7 @@ export default function PortfolioPage() {
                       </span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <button className="rounded-lg bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100 transition-colors">
                       Sell
                     </button>

@@ -28,7 +28,7 @@ const Hero = () => {
         <img
           className="masked-img"
           src="/images/hero/hero-image.jpg"
-          alt="Hero Background"
+          alt="خلفية القسم الرئيسي"
           loading="eager"
         />
 
@@ -41,7 +41,7 @@ const Hero = () => {
 
       {/* HERO CONTENT BELOW */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full pt-32 md:pt-60 gap-16 md:gap-40">
-        <HeroText text="Creators Aren't Content, They're Assets" />
+        <HeroText text="المبدعون ليسوا محتوى، بل أصول" />
 
         {/* Dashboard Animation */}
         <motion.div
@@ -63,7 +63,7 @@ const Hero = () => {
         >
           <img
             src="/images/hero/dashboard.png"
-            alt="Dashboard Interface"
+            alt="واجهة لوحة التحكم"
             className="h-[250px] sm:h-[400px] md:h-[500px] lg:h-[700px] rounded-xl relative z-10"
             loading="eager"
           />
@@ -83,8 +83,8 @@ const Hero = () => {
 
       <div className="flex flex-col items-center justify-center my-30 gap-10">
         <h2 className="font-medium text-lg sm:text-2xl text-center">
-          You've been investing in creators emotionally.
-          <br /> Try financially.
+          لطالما استثمرتَ في المبدعين بعاطفتك.
+          <br /> حان وقت الاستثمار بالمال.
         </h2>
         <div className="w-full max-w-2xl px-5">
           <WaitlistForm variant="hero" showCounter={true} />
@@ -117,7 +117,7 @@ const Hero = () => {
           </div>
 
           <p className="text-zinc-700 font-medium text-sm sm:text-base">
-            Follow us on these platforms
+            تابعنا على هذه المنصات
           </p>
         </div>
       </div>

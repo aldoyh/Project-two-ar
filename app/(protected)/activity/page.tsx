@@ -171,11 +171,11 @@ export default function ActivityPage() {
     const now = new Date();
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
 
-    if (diffInHours < 1) return "Just now";
-    if (diffInHours < 24) return `${diffInHours}h ago`;
+    if (diffInHours < 1) return "الآن";
+    if (diffInHours < 24) return `منذ ${diffInHours} س`;
 
     const diffInDays = Math.floor(diffInHours / 24);
-    if (diffInDays < 7) return `${diffInDays}d ago`;
+    if (diffInDays < 7) return `منذ ${diffInDays} ي`;
 
     return date.toLocaleDateString();
   };
@@ -189,7 +189,7 @@ export default function ActivityPage() {
             Activity
           </h1>
           <p className="text-zinc-500 mt-1">
-            Track all your transactions and investment activity.
+            تابع جميع معاملاتك ونشاط استثماراتك.
           </p>
         </div>
       </div>
@@ -198,13 +198,13 @@ export default function ActivityPage() {
       <div className="flex flex-col sm:flex-row gap-4">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
+          <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
             type="text"
-            placeholder="Search transactions..."
+            placeholder="ابحث في المعاملات..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full ps-10 pe-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           />
         </div>
 
@@ -213,15 +213,15 @@ export default function ActivityPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
-            <option value="all">All Status</option>
-            <option value="completed">Completed</option>
-            <option value="pending">Pending</option>
-            <option value="processing">Processing</option>
-            <option value="failed">Failed</option>
+            <option value="all">كل الحالات</option>
+            <option value="completed">مكتملة</option>
+            <option value="pending">قيد الانتظار</option>
+            <option value="processing">قيد المعالجة</option>
+            <option value="failed">فاشلة</option>
           </select>
-          <Filter className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
+          <Filter className="absolute end-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
         </div>
 
         {/* Type Filter */}
@@ -229,14 +229,14 @@ export default function ActivityPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
-            <option value="all">All Types</option>
-            <option value="buy">Buy</option>
-            <option value="sell">Sell</option>
-            <option value="ipo">IPO Investment</option>
+            <option value="all">كل الأنواع</option>
+            <option value="buy">شراء</option>
+            <option value="sell">بيع</option>
+            <option value="ipo">استثمار اكتتاب</option>
           </select>
-          <Filter className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
+          <Filter className="absolute end-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
         </div>
       </div>
 
@@ -274,25 +274,25 @@ export default function ActivityPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-zinc-200 bg-zinc-50/50">
-                <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Transaction
                 </th>
-                <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Creator
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Amount
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Tokens
                 </th>
                 <th className="text-center text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Status
                 </th>
-                <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Time
                 </th>
-                <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                   Actions
                 </th>
               </tr>
@@ -311,10 +311,10 @@ export default function ActivityPage() {
                   <td className="px-6 py-4">
                     <span className="font-medium text-zinc-900">{activity.creator}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="font-medium text-zinc-900">{activity.amount}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     <span className="text-zinc-600">{activity.tokens}</span>
                   </td>
                   <td className="px-6 py-4 text-center">
@@ -326,10 +326,10 @@ export default function ActivityPage() {
                   <td className="px-6 py-4">
                     <span className="text-sm text-zinc-600">{formatTime(activity.time)}</span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-6 py-4 text-end">
                     {activity.txHash && (
                       <button className="text-indigo-600 hover:text-indigo-700 text-sm font-medium">
-                        View TX
+                        عرض المعاملة
                       </button>
                     )}
                   </td>

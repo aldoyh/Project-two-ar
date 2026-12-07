@@ -17,12 +17,12 @@ export default function AboutPage() {
             transition={{ duration: 0.8 }}
           >
             <span className="text-sm font-mono uppercase tracking-[0.3em] text-[#FF2F00] mb-6 block">
-              The Evolution of Value
+              تطوّر القيمة
             </span>
             <h1 className="text-6xl md:text-8xl font-medium tracking-tighter leading-[0.9] mb-8">
-              Building the <br />
+              نبني <br />
               <span className="italic font-serif text-zinc-400">
-                Creator Asset Layer.
+                طبقة أصول المبدعين.
               </span>
             </h1>
           </motion.div>
@@ -44,35 +44,31 @@ export default function AboutPage() {
               <div className="flex justify-between items-start mb-12">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-1">
-                    A Note From
+                    رسالة من
                   </p>
                   <h3 className="font-serif italic text-2xl text-zinc-800">
-                    The Founder
+                    المؤسس
                   </h3>
                 </div>
-                <div className="text-right font-mono text-[10px] uppercase tracking-widest text-zinc-300">
-                  <div>Ref: DRA-2025</div>
-                  <div>Date: 20 January 2026</div>
+                <div className="text-end font-mono text-[10px] uppercase tracking-widest text-zinc-300">
+                  <div>المرجع: DRA-2025</div>
+                  <div>التاريخ: 20 يناير 2026</div>
                 </div>
               </div>
 
               <div className="space-y-6 text-lg leading-relaxed text-zinc-700 font-light">
                 <p>
-                  Before I was a founder, I was just a student—
+                  قبل أن أكون مؤسساً، كنت مجرد طالب—
                   <span className="text-zinc-900 font-medium">Atharv</span>
-                  —who grew up watching my favorite creators build worlds from
-                  nothing.
+                  —نشأت أتابع مبدعيّ المفضلين وهم يبنون عوالم من لا شيء.
                 </p>
-                <p className="italic font-serif text-xl text-zinc-900 border-l-2 border-[#FF2F00] pl-6 py-2 my-8">
-                  "Why does supporting a creator's growth feel like wasted time,
-                  when we believe in their future as much as any startup?"
+                <p className="italic font-serif text-xl text-zinc-900 border-s-2 border-[#FF2F00] ps-6 py-2 my-8">
+                  "لماذا يبدو دعم نمو المبدع وقتاً ضائعاً، بينما نؤمن بمستقبله بقدر إيماننا بأي شركة ناشئة؟"
                 </p>
                 <p>
-                  Fans invest massive emotional capital with no financial
-                  bridge. Creators rely on unpredictable ads. I built{" "}
-                  <span className="text-[#FF2F00] font-medium">Project-1</span> to
-                  turn that emotional belief into a structured, transparent
-                  asset class.
+                  يستثمر المعجبون رصيداً عاطفياً ضخماً دون جسر مالي يربطهم. ويعتمد المبدعون على إعلانات غير متوقعة. لذلك بنيت{" "}
+                  <span className="text-[#FF2F00] font-medium">Project-1</span>
+                  لتحويل ذلك الإيمان العاطفي إلى فئة أصول منظمة وشفافة.
                 </p>
               </div>
 
@@ -82,17 +78,17 @@ export default function AboutPage() {
                     Atharv
                   </span>
                   <span className="text-[9px] text-zinc-400 uppercase tracking-tighter italic">
-                    Founder
+                    المؤسس
                   </span>
                 </div>
                 <div className="font-serif italic text-zinc-400 text-sm">
-                  Onwards.
+                  إلى الأمام.
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* RIGHT: Our Mission (Clean & Bold) */}
+          {/* RIGHT: رسالتنا (Clean & Bold) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -100,40 +96,34 @@ export default function AboutPage() {
             className="lg:pt-10"
           >
             <h2 className="text-sm font-mono uppercase tracking-[0.2em] text-zinc-400 mb-12 flex items-center gap-4">
-              <span className="w-8 h-[1px] bg-zinc-300"></span> Our Mission
+              <span className="w-8 h-[1px] bg-zinc-300"></span> رسالتنا
             </h2>
 
             <div className="space-y-16">
               <div className="group">
                 <h4 className="text-3xl font-semibold mb-4 tracking-tight group-hover:text-[#FF2F00] transition-colors duration-300">
-                  Aligning Incentives.
+                  مواءمة الحوافز.
                 </h4>
                 <p className="text-zinc-500 text-lg leading-relaxed max-w-md">
-                  We believe fans should be more than viewers. Our mission is to
-                  transform the creator-fan relationship from passive
-                  consumption into active, financial participation.
+                  نؤمن بأن المعجبين يجب أن يكونوا أكثر من مشاهدين. مهمتنا تحويل العلاقة بين المبدع ومعجبيه من استهلاك سلبي إلى مشاركة مالية فاعلة.
                 </p>
               </div>
 
-              <div className="group border-l-2 border-zinc-200 pl-8 hover:border-[#FF2F00] transition-colors duration-500">
+              <div className="group border-s-2 border-zinc-200 ps-8 hover:border-[#FF2F00] transition-colors duration-500">
                 <h4 className="text-3xl font-semibold mb-4 tracking-tight">
-                  Transparent Growth.
+                  نمو شفاف.
                 </h4>
                 <p className="text-zinc-500 text-lg leading-relaxed max-w-md">
-                  Moving away from opaque algorithms. We use on-chain bonding
-                  curves to ensure that value is created and distributed through
-                  mathematical fairness, not platform whims.
+                  بعيداً عن الخوارزميات غير الواضحة. نستخدم منحنيات ربط على السلسلة لضمان إنشاء القيمة وتوزيعها بعدل رياضي، لا بأهواء المنصات.
                 </p>
               </div>
 
               <div className="group">
                 <h4 className="text-3xl font-semibold mb-4 tracking-tight group-hover:text-[#FF2F00] transition-colors duration-300">
-                  The Sovereign Creator.
+                  المبدع السيّد.
                 </h4>
                 <p className="text-zinc-500 text-lg leading-relaxed max-w-md">
-                  Our goal is to give creators the tools to own their equity,
-                  allowing them to focus on what they do best while their
-                  community powers their expansion.
+                  هدفنا منح المبدعين الأدوات لامتلاك حصصهم، ليتفرغوا لما يجيدونه بينما يدفع مجتمعهم توسعهم.
                 </p>
               </div>
             </div>
@@ -143,14 +133,13 @@ export default function AboutPage() {
         {/* Final Statement / CTA */}
         <section className="max-w-5xl mx-auto px-6 text-center py-24 bg-zinc-900 rounded-[4rem] text-[#F9EFE3] relative overflow-hidden">
           {/* Decorative background element */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF2F00] blur-[120px] opacity-10 pointer-events-none"></div>
+          <div className="absolute top-0 end-0 w-64 h-64 bg-[#FF2F00] blur-[120px] opacity-10 pointer-events-none"></div>
 
           <h2 className="text-5xl md:text-7xl font-medium mb-8 tracking-tighter">
-            Build the Future <br /> of Creator Finance.
+            ابنِ مستقبل تمويل <br /> المبدعين.
           </h2>
           <p className="text-zinc-400 mb-12 text-lg max-w-xl mx-auto">
-            Join the waitlist to be among the first to explore the new asset
-            layer for the creator economy.
+            انضم إلى قائمة الانتظار لتكون من أوائل من يستكشفون طبقة الأصول الجديدة لاقتصاد المبدعين.
           </p>
           <a
             href="/#waitlist-email-input"

@@ -13,26 +13,26 @@ interface FeatureItem {
 
 const FEATURES_DATA: FeatureItem[] = [
   {
-    title: "Sustainable Creator Capital",
-    desc: "Creators raise upfront capital by issuing royalty-linked blockchain tokens, enabling long-term, transparent monetization without ads, sponsorship dependence, or equity dilution.",
+    title: "رأس مال مستدام للمبدعين",
+    desc: "يجمع المبدعون رأس مال مسبقاً عبر إصدار رموز بلوكتشين مرتبطة بالعوائد، ما يتيح تحقيق دخل طويل الأجل وشفاف دون إعلانات أو اعتماد على الرعايات أو التنازل عن الحصص.",
     img: "/images/features/bitcoin.png",
     icon: "/images/features/earning.png",
   },
   {
-    title: "Participation in Creator Growth",
-    desc: "Supporters can acquire and hold creator-backed blockchain tokens that represent participation in a creator’s growth, with transparent pricing and on-chain settlement.",
+    title: "المشاركة في نمو المبدعين",
+    desc: "يمكن للداعمين شراء رموز بلوكتشين مدعومة بالمبدعين والاحتفاظ بها، وهي تمثّل مشاركة في نمو المبدع، مع تسعير شفاف وتسوية على السلسلة.",
     img: "/images/features/portfolio.png",
     icon: "/images/features/trading.png",
   },
   {
-    title: "Initial Royalty Offering (IRO)",
-    desc: "Creators launch royalty-backed blockchain tokens through a structured issuance process that defines valuation, supply, and release conditions before public access.",
+    title: "الطرح الأولي للعوائد (IRO)",
+    desc: "يُطلق المبدعون رموزاً مدعومة بالعوائد عبر عملية إصدار منظمة تحدد القيمة والمعروض وشروط الإصدار قبل إتاحتها للجمهور.",
     img: "/images/features/ipo.png",
     icon: "/images/features/rocket.png",
   },
   {
-    title: "Bootstrapped Liquidity → Orderbook Markets",
-    desc: "Early liquidity is provided through an automated bonding curve on-chain. Once maturity thresholds are met, tokens transition to an open orderbook-based market for price discovery.",
+    title: "سيولة مبدئية ← أسواق دفتر الأوامر",
+    desc: "تُوفَّر السيولة المبدئية عبر منحنى ربط آلي على السلسلة. وبعد بلوغ حدود النضج، تنتقل الرموز إلى سوق مفتوح قائم على دفتر الأوامر لاكتشاف الأسعار.",
     img: "/images/features/tbc.png",
     icon: "/images/features/curve.png",
   },

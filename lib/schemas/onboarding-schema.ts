@@ -5,26 +5,26 @@ import * as z from "zod";
 export const step1Schema = z.object({
   fullName: z
     .string()
-    .min(1, "Full name is required") // Ensures it's not empty
-    .min(2, "Full name must be at least 2 characters")
-    .max(100, "Full name cannot exceed 100 characters"),
+    .min(1, "الاسم الكامل مطلوب") // Ensures it's not empty
+    .min(2, "يجب أن يتكون الاسم الكامل من حرفين على الأقل")
+    .max(100, "لا يمكن أن يتجاوز الاسم الكامل 100 حرف"),
 
   creatorHandle: z
     .string()
-    .min(1, "Creator handle is required")
-    .min(3, "Handle must be at least 3 characters")
-    .max(30, "Handle cannot exceed 30 characters")
+    .min(1, "اسم المستخدم للمبدع مطلوب")
+    .min(3, "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل")
+    .max(30, "لا يمكن أن يتجاوز اسم المستخدم 30 حرفاً")
     .regex(
       /^[a-zA-Z0-9_]+$/,
-      "Handle can only contain letters, numbers, and underscores"
+      "يمكن أن يحتوي اسم المستخدم على أحرف وأرقام وشرطات سفلية فقط"
     )
     .toLowerCase(),
 
   bio: z
     .string()
-    .min(1, "Bio is required")
-    .min(50, "Bio must be at least 50 characters to provide enough context")
-    .max(500, "Bio cannot exceed 500 characters"),
+    .min(1, "السيرة الذاتية مطلوبة")
+    .min(50, "يجب أن تتكون السيرة الذاتية من 50 حرفاً على الأقل لتوفير سياق كافٍ")
+    .max(500, "لا يمكن أن تتجاوز السيرة الذاتية 500 حرف"),
 
   category: z.enum([
     "artist",
@@ -38,10 +38,10 @@ export const step1Schema = z.object({
 
   wallet: z
     .string()
-    .min(1, "Solana wallet address is required")
-    .min(32, "Wallet address is too short (min 32 characters)")
-    .max(44, "Wallet address is too long (max 44 characters)")
-    .regex(/^[A-HJ-NP-Za-km-z1-9]+$/, "Invalid Solana wallet address format"),
+    .min(1, "عنوان محفظة سولانا مطلوب")
+    .min(32, "عنوان المحفظة قصير جداً (32 حرفاً على الأقل)")
+    .max(44, "عنوان المحفظة طويل جداً (44 حرفاً كحد أقصى)")
+    .regex(/^[A-HJ-NP-Za-km-z1-9]+$/, "صيغة عنوان محفظة سولانا غير صالحة"),
 
   phoneNumber: z.string().optional(),
 });
@@ -49,30 +49,30 @@ export const step1Schema = z.object({
 export const step2Schema = z.object({
   tokenName: z
     .string()
-    .min(1, "Token name is required")
-    .min(2, "Token name must be at least 2 characters")
-    .max(50, "Token name cannot exceed 50 characters"),
+    .min(1, "اسم الرمز مطلوب")
+    .min(2, "يجب أن يتكون اسم الرمز من حرفين على الأقل")
+    .max(50, "لا يمكن أن يتجاوز اسم الرمز 50 حرفاً"),
 
   tokenSymbol: z
     .string()
-    .min(1, "Token symbol is required")
-    .min(2, "Symbol must be at least 2 characters")
-    .max(10, "Symbol cannot exceed 10 characters")
-    .regex(/^[A-Z0-9]+$/, "Symbol must be uppercase alphanumeric (A-Z, 0-9)")
+    .min(1, "رمز العملة مطلوب")
+    .min(2, "يجب أن يتكون الرمز من حرفين على الأقل")
+    .max(10, "لا يمكن أن يتجاوز الرمز 10 حروف")
+    .regex(/^[A-Z0-9]+$/, "يجب أن يتكون الرمز من أحرف إنجليزية كبيرة وأرقام فقط (A-Z, 0-9)")
     .toUpperCase(),
 
   tokenPitch: z
     .string()
-    .min(1, "Token pitch is required")
-    .min(100, "Pitch must be at least 100 characters. Tell a compelling story!")
-    .max(1000, "Pitch cannot exceed 1000 characters"),
+    .min(1, "عرض الرمز التعريفي مطلوب")
+    .min(100, "يجب أن يتكون العرض من 100 حرف على الأقل. احكِ قصة مقنعة!")
+    .max(1000, "لا يمكن أن يتجاوز العرض 1000 حرف"),
 
   fundingGoal: z
     .string()
     .optional()
     .refine(
       (val) => !val || (!isNaN(Number(val)) && Number(val) > 0),
-      "Funding goal must be a valid positive number"
+      "يجب أن يكون هدف التمويل رقماً موجباً صالحاً"
     ),
 
   icoSupply: z
@@ -80,7 +80,7 @@ export const step2Schema = z.object({
     .optional()
     .refine(
       (val) => !val || /^\d+$/.test(val),
-      "Supply must be a valid positive integer (no decimals)"
+      "يجب أن يكون المعروض عدداً صحيحاً موجباً (بدون كسور)"
     ),
 });
 
@@ -99,16 +99,16 @@ export const step3Schema = z.object({
         ]),
         handle: z
           .string()
-          .min(1, "Social handle is required")
-          .max(100, "Handle is too long"),
+          .min(1, "اسم المستخدم على المنصة مطلوب")
+          .max(100, "اسم المستخدم طويل جداً"),
         url: z
           .string()
-          .min(1, "URL is required")
-          .url("Please enter a valid URL (e.g., https://twitter.com/user)")
-          .max(500, "URL is too long"),
+          .min(1, "الرابط مطلوب")
+          .url("يرجى إدخال رابط صحيح (مثال: https://twitter.com/user)")
+          .max(500, "الرابط طويل جداً"),
       })
     )
-    .min(1, "Please link at least one social media account"),
+    .min(1, "يرجى ربط حساب تواصل اجتماعي واحد على الأقل"),
 });
 
 export const step4Schema = z.object({
@@ -124,21 +124,21 @@ export const step4Schema = z.object({
         ]),
         fileUrl: z
           .string()
-          .min(1, "File URL is required")
-          .url("Invalid file URL generated"),
+          .min(1, "رابط الملف مطلوب")
+          .url("تم إنشاء رابط ملف غير صالح"),
         notes: z
           .string()
-          .max(500, "Notes cannot exceed 500 characters")
+          .max(500, "لا يمكن أن تتجاوز الملاحظات 500 حرف")
           .optional(),
       })
     )
-    .min(1, "Please upload at least one verification document"),
+    .min(1, "يرجى رفع مستند تحقق واحد على الأقل"),
 });
 
 export const step5Schema = z.object({
   // Logic: Must be boolean AND must be true
   contentOwnershipDeclared: z.boolean().refine((val) => val === true, {
-    message: "You must declare content ownership and agree to terms to proceed",
+    message: "يجب أن تُقرّ بملكية المحتوى وتوافق على الشروط للمتابعة",
   }),
 });
 

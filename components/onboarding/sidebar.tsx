@@ -15,10 +15,10 @@ interface SidebarProps {
 
 export const OnboardingSidebar = ({ steps, currentStep }: SidebarProps) => {
   return (
-    <aside className="hidden lg:flex w-2/5 max-w-xl flex-col justify-between border-r border-slate-100 relative overflow-hidden rounded-4xl">
+    <aside className="hidden lg:flex w-2/5 max-w-xl flex-col justify-between border-e border-slate-100 relative overflow-hidden rounded-4xl">
       <img
         src="/images/howitworks/bg.png"
-        alt="Onboarding Background"
+        alt="خلفية الإعداد"
         className="w-full h-full object-cover absolute top-0"
         loading="lazy"
       />
@@ -28,7 +28,7 @@ export const OnboardingSidebar = ({ steps, currentStep }: SidebarProps) => {
           <div className="flex gap-3 items-center mb-10">
             <img
               src="/images/logo/logo-icon.png"
-              alt="Project-1 Logo"
+              alt="شعار Project-1"
               className="h-10 w-10 md:h-12 md:w-12 rounded-xl"
               onError={(e) =>
                 (e.currentTarget.src = "https://placehold.co/48x48?text=L")
@@ -37,17 +37,17 @@ export const OnboardingSidebar = ({ steps, currentStep }: SidebarProps) => {
             />
             <img
               src="/images/logo/logo-name-light.png"
-              alt="Project-1 Brand"
+              alt="علامة Project-1"
               className="h-6 md:h-8"
               onError={(e) => (e.currentTarget.style.display = "none")}
               loading="lazy"
             />
           </div>
           <h1 className="text-4xl font-semibold text-white">
-            Creator Onboarding
+            إعداد حساب المبدع
           </h1>
           <p className="text-zinc-400 mt-2 font-semibold">
-            Set up your profile and token in minutes.
+            أعدّ ملفك ورمزك في دقائق.
           </p>
         </div>
 
@@ -58,12 +58,12 @@ export const OnboardingSidebar = ({ steps, currentStep }: SidebarProps) => {
             const isLast = index === steps.length - 1;
 
             return (
-              <div key={step.id} className="relative pl-12 pb-12 last:pb-0">
+              <div key={step.id} className="relative ps-12 pb-12 last:pb-0">
                 {/* Connector Line */}
                 {!isLast && (
                   <div
                     className={cn(
-                      "absolute left-[19px] top-10 w-[2px] h-[calc(100%-16px)]",
+                      "absolute start-[19px] top-10 w-[2px] h-[calc(100%-16px)]",
                       isCompleted ? "bg-[#faa580]" : "bg-zinc-200"
                     )}
                   />
@@ -72,7 +72,7 @@ export const OnboardingSidebar = ({ steps, currentStep }: SidebarProps) => {
                 {/* Icon Circle */}
                 <div
                   className={cn(
-                    "absolute left-0 top-0 w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all",
+                    "absolute start-0 top-0 w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all",
                     isActive
                       ? "border-[#faa580] bg-white text-[#F3733C] shadow-md scale-110"
                       : isCompleted

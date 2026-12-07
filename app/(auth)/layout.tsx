@@ -28,7 +28,7 @@ export default function AuthLayout({
           />
           <img
             src="/images/logo/logo-name-dark.png"
-            alt="Brand"
+            alt="العلامة التجارية"
             className="h-6 md:h-8"
             onError={(e) => (e.currentTarget.style.display = "none")}
           />
@@ -36,12 +36,12 @@ export default function AuthLayout({
         <div className="flex gap-3 md:gap-5 items-center">
           <span className="text-zinc-800 font-medium hidden sm:inline-block">
             {isLoginPage
-              ? "Don't have an account?"
-              : "Already have an account?"}
+              ? "ليس لديك حساب؟"
+              : "لديك حساب بالفعل؟"}
           </span>
           <Link href={isLoginPage ? "/signup" : "/login"}>
             <button className="px-5 py-2 md:px-7 md:py-3 bg-[#fcb65a] rounded-md font-semibold text-zinc-900 border-2 border-[#fcb65a] hover:bg-transparent hover:border-zinc-300 transition-all text-sm md:text-base">
-              {isLoginPage ? "Sign Up" : "Sign In"}
+              {isLoginPage ? "إنشاء حساب" : "تسجيل الدخول"}
             </button>
           </Link>
         </div>
@@ -51,13 +51,13 @@ export default function AuthLayout({
       <img
         src="/images/auth/bg-person.jpeg"
         alt=""
-        className="w-1/2 h-full object-contain opacity-75 absolute top-0 left-10 pointer-events-none hidden lg:block"
+        className="w-1/2 h-full object-contain opacity-75 absolute top-0 start-10 pointer-events-none hidden lg:block"
         onError={(e) => (e.currentTarget.style.display = "none")}
       />
       <img
         src="/images/auth/bg.jpeg"
         alt=""
-        className="w-1/2 h-full object-contain opacity-75 absolute top-0 right-10 pointer-events-none hidden lg:block"
+        className="w-1/2 h-full object-contain opacity-75 absolute top-0 end-10 pointer-events-none hidden lg:block"
         onError={(e) => (e.currentTarget.style.display = "none")}
       />
 

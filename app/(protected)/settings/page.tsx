@@ -37,10 +37,10 @@ export default function SettingsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
-            Settings
+            الإعدادات
           </h1>
           <p className="text-zinc-500 mt-1">
-            Manage your account preferences and security settings.
+            أدر تفضيلات حسابك وإعدادات الأمان الخاصة بك.
           </p>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function SettingsPage() {
         <div className="border-b border-zinc-100 bg-zinc-50/50 px-6 py-4">
           <h2 className="font-semibold text-zinc-900 flex items-center gap-2">
             <User className="h-5 w-5" />
-            Profile Information
+            معلومات الملف الشخصي
           </h2>
         </div>
 
@@ -58,7 +58,7 @@ export default function SettingsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-zinc-700 mb-2">
-                Full Name
+                الاسم الكامل
               </label>
               <input
                 type="text"
@@ -68,7 +68,7 @@ export default function SettingsPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-zinc-700 mb-2">
-                Email Address
+                البريد الإلكتروني
               </label>
               <input
                 type="email"
@@ -81,7 +81,7 @@ export default function SettingsPage() {
           <div className="flex justify-end">
             <button className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
               <Save className="h-4 w-4" />
-              Save Changes
+              حفظ التغييرات
             </button>
           </div>
         </div>
@@ -92,14 +92,14 @@ export default function SettingsPage() {
         <div className="border-b border-zinc-100 bg-zinc-50/50 px-6 py-4">
           <h2 className="font-semibold text-zinc-900 flex items-center gap-2">
             <Wallet className="h-5 w-5" />
-            Wallet Information
+            معلومات المحفظة
           </h2>
         </div>
 
         <div className="p-6 space-y-6">
           <div>
             <label className="block text-sm font-medium text-zinc-700 mb-2">
-              Connected Wallet
+              المحفظة المرتبطة
             </label>
             <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
               <Wallet className="h-5 w-5 text-zinc-600" />
@@ -108,7 +108,7 @@ export default function SettingsPage() {
               </span>
               <button
                 onClick={() => setShowWalletAddress(!showWalletAddress)}
-                className="ml-auto text-zinc-400 hover:text-zinc-600"
+                className="ms-auto text-zinc-400 hover:text-zinc-600"
               >
                 {showWalletAddress ? (
                   <EyeOff className="h-4 w-4" />
@@ -141,17 +141,16 @@ export default function SettingsPage() {
         <div className="border-b border-zinc-100 bg-zinc-50/50 px-6 py-4">
           <h2 className="font-semibold text-zinc-900 flex items-center gap-2">
             <Shield className="h-5 w-5" />
-            Verification & KYC
+            التحقق من الهوية (KYC)
           </h2>
         </div>
 
         <div className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-medium text-zinc-900">Identity Verification</p>
+              <p className="font-medium text-zinc-900">التحقق من الهوية</p>
               <p className="text-sm text-zinc-500 mt-1">
-                Complete KYC to unlock higher investment limits and additional
-                features.
+                أكمل التحقق من الهوية لفتح حدود استثمار أعلى ومزايا إضافية.
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -176,8 +175,8 @@ export default function SettingsPage() {
               {kycStatus !== "verified" && (
                 <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
                   {kycStatus === "pending"
-                    ? "Complete KYC"
-                    : "Start Verification"}
+                    ? "إكمال التحقق"
+                    : "ابدأ التحقق"}
                 </button>
               )}
             </div>
@@ -185,12 +184,12 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* Notification Preferences */}
+      {/* تفضيلات الإشعارات */}
       <div className="rounded-xl border border-zinc-200 bg-white shadow-sm overflow-hidden">
         <div className="border-b border-zinc-100 bg-zinc-50/50 px-6 py-4">
           <h2 className="font-semibold text-zinc-900 flex items-center gap-2">
             <Bell className="h-5 w-5" />
-            Notification Preferences
+            تفضيلات الإشعارات
           </h2>
         </div>
 
@@ -198,25 +197,25 @@ export default function SettingsPage() {
           {[
             {
               key: "email",
-              label: "Email Notifications",
+              label: "إشعارات البريد الإلكتروني",
               description:
-                "Receive updates about your investments and platform news",
+                "استقبل تحديثات عن استثماراتك وأخبار المنصة",
             },
             {
               key: "push",
-              label: "Push Notifications",
-              description: "Get instant notifications on your device",
+              label: "الإشعارات الفورية",
+              description: "احصل على إشعارات فورية على جهازك",
             },
             {
               key: "sms",
-              label: "SMS Notifications",
-              description: "Receive important alerts via text message",
+              label: "رسائل SMS",
+              description: "استقبل التنبيهات المهمة عبر الرسائل النصية",
             },
             {
               key: "marketing",
-              label: "Marketing Communications",
+              label: "الرسائل التسويقية",
               description:
-                "Receive promotional offers and new feature announcements",
+                "استقبل العروض الترويجية وإعلانات الميزات الجديدة",
             },
           ].map(({ key, label, description }) => (
             <div key={key} className="flex items-center justify-between">
@@ -236,26 +235,25 @@ export default function SettingsPage() {
                   }
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-zinc-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                <div className="w-11 h-6 bg-zinc-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
               </label>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Danger Zone */}
+      {/* منطقة الخطر */}
       <div className="rounded-xl border border-red-200 bg-red-50 shadow-sm overflow-hidden">
         <div className="border-b border-red-100 bg-red-50 px-6 py-4">
-          <h2 className="font-semibold text-red-900">Danger Zone</h2>
+          <h2 className="font-semibold text-red-900">منطقة الخطر</h2>
         </div>
 
         <div className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-medium text-red-900">Disconnect Wallet</p>
+              <p className="font-medium text-red-900">فصل المحفظة</p>
               <p className="text-sm text-red-700 mt-1">
-                This will disconnect your wallet from the platform. You can
-                reconnect at any time.
+                سيؤدي ذلك إلى فصل محفظتك عن المنصة. يمكنك إعادة الربط في أي وقت.
               </p>
             </div>
             <button className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors">

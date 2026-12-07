@@ -59,17 +59,17 @@ export function CreatorCard({
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="text-xs text-zinc-500 mt-1">{progress}% funded</p>
+        <p className="text-xs text-zinc-500 mt-1">تم تمويل {progress}%</p>
       </div>
 
       {/* Footer */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1 text-sm text-zinc-500">
           <Clock className="h-4 w-4" />
-          <span>{daysLeft} days left</span>
+          <span>متبقي {daysLeft} يوماً</span>
         </div>
         <button className="rounded-lg bg-[#F2723B] px-4 py-2 text-sm font-medium text-white transition-colors">
-          Participate
+          شارك
         </button>
       </div>
     </div>

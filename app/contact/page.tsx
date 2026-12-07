@@ -8,10 +8,10 @@ interface ContactFormData {
   name: string;
   email: string;
   intent:
-  | "Investment Inquiry"
-  | "Creator Onboarding"
-  | "Technical Partnership"
-  | "General Support";
+  | "استفسار استثماري"
+  | "إعداد حساب مبدع"
+  | "شراكة تقنية"
+  | "دعم عام";
   message: string;
 }
 
@@ -44,7 +44,7 @@ const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
-    intent: "Investment Inquiry",
+    intent: "استفسار استثماري",
     message: "",
   });
 
@@ -79,12 +79,12 @@ const ContactPage: React.FC = () => {
             transition={{ duration: 0.8 }}
           >
             <span className="text-sm font-mono uppercase tracking-[0.3em] text-[#FF2F00] mb-6 block font-bold">
-              Direct Channels
+              قنوات مباشرة
             </span>
             <h1 className="text-6xl md:text-8xl font-medium tracking-tighter leading-[0.9] mb-8">
-              Let’s start a <br />
+              لنبدأ <br />
               <span className="italic font-serif text-zinc-400">
-                new conversation.
+                محادثة جديدة.
               </span>
             </h1>
           </motion.div>
@@ -100,16 +100,16 @@ const ContactPage: React.FC = () => {
           >
             <div>
               <h2 className="text-sm font-mono uppercase tracking-[0.2em] text-zinc-400 mb-8 flex items-center gap-4">
-                <span className="w-8 h-[1px] bg-zinc-300"></span> Contact Us
+                <span className="w-8 h-[1px] bg-zinc-300"></span> تواصل معنا
               </h2>
               <p className="text-xl leading-relaxed text-zinc-700 max-w-md">
-                We're always looking for new partners and creators. Reach out to us directly or use the form to get started.
+                نبحث دائماً عن شركاء ومبدعين جدد. تواصل معنا مباشرة أو استخدم النموذج للبدء.
               </p>
             </div>
 
             <div className="space-y-8">
               <h2 className="text-sm font-mono uppercase tracking-[0.2em] text-zinc-400 mb-4">
-                Official Email
+                البريد الرسمي
               </h2>
               <div className="space-y-4">
                 <div>
@@ -135,7 +135,7 @@ const ContactPage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                   <div className="relative">
                     <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                      Full Name
+                      الاسم الكامل
                     </label>
                     <input
                       required
@@ -143,13 +143,13 @@ const ContactPage: React.FC = () => {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="Name"
+                      placeholder="الاسم"
                       className="w-full bg-transparent border-b border-zinc-200 py-2 focus:outline-none focus:border-[#FF2F00] transition-colors placeholder:text-zinc-200"
                     />
                   </div>
                   <div className="relative">
                     <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                      Email Address
+                      البريد الإلكتروني
                     </label>
                     <input
                       required
@@ -165,7 +165,7 @@ const ContactPage: React.FC = () => {
 
                 <div className="relative">
                   <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                    Inquiry Type
+                    نوع الاستفسار
                   </label>
                   <select
                     name="intent"
@@ -173,22 +173,22 @@ const ContactPage: React.FC = () => {
                     onChange={handleChange}
                     className="w-full bg-transparent border-b border-zinc-200 py-2 focus:outline-none focus:border-[#FF2F00] transition-colors appearance-none cursor-pointer"
                   >
-                    <option value="Investment Inquiry">
-                      Investment Inquiry
+                    <option value="استفسار استثماري">
+                      استفسار استثماري
                     </option>
-                    <option value="Creator Onboarding">
-                      Creator Onboarding
+                    <option value="إعداد حساب مبدع">
+                      إعداد حساب مبدع
                     </option>
-                    <option value="Technical Partnership">
-                      Technical Partnership
+                    <option value="شراكة تقنية">
+                      شراكة تقنية
                     </option>
-                    <option value="General Support">General Support</option>
+                    <option value="دعم عام">دعم عام</option>
                   </select>
                 </div>
 
                 <div className="relative">
                   <label className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                    Message
+                    الرسالة
                   </label>
                   <textarea
                     required
@@ -196,7 +196,7 @@ const ContactPage: React.FC = () => {
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    placeholder="I'm interested in..."
+                    placeholder="أنا مهتم بـ..."
                     className="w-full bg-transparent border-b border-zinc-200 py-2 focus:outline-none focus:border-[#FF2F00] transition-colors placeholder:text-zinc-200 resize-none"
                   />
                 </div>
@@ -205,12 +205,12 @@ const ContactPage: React.FC = () => {
                   type="submit"
                   className="w-full bg-zinc-900 text-white py-5 rounded-full font-bold hover:bg-[#FF2F00] transition-all duration-300 uppercase tracking-widest text-xs shadow-lg shadow-zinc-200 active:scale-[0.98]"
                 >
-                  Open Mail & Send
+                  فتح البريد والإرسال
                 </button>
 
                 <p className="text-[10px] font-mono text-zinc-400 text-center leading-relaxed italic">
-                  Clicking will open your default mail app with the text
-                  pre-filled.
+                  سيفتح النقر تطبيق البريد الافتراضي مع النص
+                  جاهزاً.
                 </p>
               </form>
             </div>
@@ -220,7 +220,7 @@ const ContactPage: React.FC = () => {
         {/* Footer Statement */}
         <section className="max-w-7xl mx-auto px-6 border-t border-zinc-200 pt-20 text-center">
           <div className="font-serif italic text-3xl text-zinc-400 mb-4 max-w-2xl mx-auto leading-tight">
-            "The best conversations happen where infrastructure meets ambition."
+            "أفضل الحوارات تحدث حيث تلتقي البنية التحتية بالطموح."
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-zinc-300">
             — DRAVIYA

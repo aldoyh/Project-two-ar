@@ -49,22 +49,22 @@ export const AuthCard = ({
           disabled={isSubmitting}
           className="w-full text-lg font-semibold bg-[#fcb65a] text-black py-6 my-2 cursor-pointer hover:bg-transparent border-2 border-[#fcb65a] hover:border-zinc-300 transition-all"
         >
-          {isSubmitting ? "Loading..." : submitLabel}
+          {isSubmitting ? "جارٍ التحميل..." : submitLabel}
         </Button>
 
         {/* Divider */}
         <div className="flex gap-3 items-center w-full justify-center">
           <div className="h-[2px] rounded-full w-7 bg-zinc-800"></div>
           <span className="text-sm font-semibold text-zinc-800">
-            Or {submitLabel} with
+            أو {submitLabel} باستخدام
           </span>
           <div className="h-[2px] rounded-full w-7 bg-zinc-800"></div>
         </div>
 
         {/* Social Buttons */}
         <div className="flex gap-5 justify-center w-full">
-          <SocialButton provider="google" label="Google" />
-          <SocialButton provider="twitter" label="Twitter" />
+          <SocialButton provider="google" label="جوجل" />
+          <SocialButton provider="twitter" label="تويتر" />
         </div>
       </CardFooter>
     </Card>

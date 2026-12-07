@@ -48,6 +48,19 @@ body {
   font-family: var(--font-figtree);
 }
 
+/* Arabic-first typography: Tajawal for Arabic text, Figtree as the Latin fallback */
+html:lang(ar) body {
+  font-family: var(--font-tajawal), var(--font-figtree), system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+/* Keep numerals, emails, handles and code LTR inside RTL text */
+[dir="ltr"],
+.ltr-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .masked-img {
   width: 100%;
   height: 100%;

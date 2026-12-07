@@ -9,11 +9,11 @@ import { OnboardingFormData } from "@/lib/schemas/onboarding-schema"; // Adjust 
 import { CustomFormField } from "@/components/ui/custom-form-field"; // Adjust path if needed
 
 const DOCUMENT_TYPES = [
-  { label: "Identity", value: "identity" },
-  { label: "Proof of Address", value: "proof_of_address" },
-  { label: "Business License", value: "business_license" },
-  { label: "Tax Document", value: "tax_document" },
-  { label: "Other", value: "other" },
+  { label: "الهوية", value: "identity" },
+  { label: "إثبات العنوان", value: "proof_of_address" },
+  { label: "الترخيص التجاري", value: "business_license" },
+  { label: "مستند ضريبي", value: "tax_document" },
+  { label: "أخرى", value: "other" },
 ];
 
 const DocumentsStep = () => {
@@ -33,10 +33,9 @@ const DocumentsStep = () => {
       <div className="bg-[#fbdeb8] border border-blue-100 p-4 rounded-lg flex items-start gap-3">
         <CheckCircle2 className="text-[#fc9816] shrink-0 mt-0.5" size={18} />
         <div className="text-sm">
-          <p className="font-semibold text-zinc-900">KYC Requirement</p>
+          <p className="font-semibold text-zinc-900">متطلب التحقق من الهوية</p>
           <p className="opacity-80 text-zinc-600 text-xs">
-            We are required to verify your identity before you can launch a
-            token. Please upload a government ID.
+            يجب التحقق من هويتك قبل إطلاق رمزك. يرجى رفع وثيقة هوية رسمية.
           </p>
         </div>
       </div>
@@ -53,9 +52,9 @@ const DocumentsStep = () => {
               <CustomFormField
                 control={control}
                 name={`documents.${index}.type`}
-                label="Document Type"
+                label="نوع المستند"
                 fieldType="select"
-                placeholder="Select type"
+                placeholder="اختر النوع"
                 options={DOCUMENT_TYPES}
               />
 
@@ -63,7 +62,7 @@ const DocumentsStep = () => {
               <CustomFormField
                 control={control}
                 name={`documents.${index}.fileUrl`}
-                label="File URL (Mock)"
+                label="رابط الملف (تجريبي)"
                 placeholder="https://storage..."
               />
             </div>
@@ -72,8 +71,8 @@ const DocumentsStep = () => {
             <CustomFormField
               control={control}
               name={`documents.${index}.notes`}
-              label="Notes (Optional)"
-              placeholder="Additional details..."
+              label="ملاحظات (اختياري)"
+              placeholder="تفاصيل إضافية..."
             />
           </div>
 
@@ -82,7 +81,7 @@ const DocumentsStep = () => {
             type="button"
             onClick={() => remove(index)}
             className="absolute -top-2 -right-2 bg-white text-slate-400 hover:text-red-500 border shadow-sm rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-            title="Remove document"
+            title="حذف المستند"
           >
             <Trash2 size={14} />
           </button>
@@ -105,7 +104,7 @@ const DocumentsStep = () => {
             <UploadCloud className="text-zinc-800" size={20} />
           </div>
           <p className="text-sm font-semibold text-slate-900">
-            Click to upload document
+            انقر لرفع المستند
           </p>
           <p className="text-xs text-zinc-500 mt-1">
             SVG, PNG, JPG or PDF (max. 800x400px)

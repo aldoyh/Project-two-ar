@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Figtree } from "next/font/google";
+import { Geist, Geist_Mono, Figtree, Tajawal } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import Providers from "./providers";
@@ -19,34 +19,42 @@ const figtree = Figtree({
   subsets: ["latin"],
 });
 
+// Arabic-first typography (Tajawal covers both Arabic and Latin scripts)
+const tajawal = Tajawal({
+  variable: "--font-tajawal",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700", "800"],
+});
+
 export const viewport = {
   themeColor: "#000000",
 };
 
+const SITE_DESCRIPTION =
+  "نحوّل مبدعيك المفضلين إلى رموز قابلة للاستثمار، تشبه الأسهم. اشترِ وبِع ونمِّ مع المبدعين الذين تؤمن بهم.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://draviya.com"),
   title: {
-    default: "Project-1 | Invest in Creators",
+    default: "Project-1 | استثمر في المبدعين",
     template: "%s | Project-1",
   },
-  description:
-    "We’re turning your favorite creators into Investable tokens(similar to stocks). Buy, sell, and grow with the creators you believe in.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "Creator Economy",
-    "Invest in Creators",
-    "Creator Tokens",
+    "اقتصاد المبدعين",
+    "الاستثمار في المبدعين",
+    "رموز المبدعين",
     "Project-1",
-    "Social Tokens",
+    "الرموز الاجتماعية",
   ],
-  authors: [{ name: "Project-1 Team" }],
+  authors: [{ name: "فريق Project-1" }],
   creator: "Project-1",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "ar_BH",
     url: "https://draviya.com",
-    title: "Project-1 | Invest in Creators",
-    description:
-      "We’re turning your favorite creators into Investable tokens(similar to stocks). Buy, sell, and grow with the creators you believe in.",
+    title: "Project-1 | استثمر في المبدعين",
+    description: SITE_DESCRIPTION,
     siteName: "Project-1",
     images: [
       {
@@ -65,13 +73,15 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
     creator: "@athrix_codes",
   },
+  // Arabic-first site: expose the Arabic and English variants to crawlers
+  alternates: {
+    canonical: "/",
+    languages: { "ar-BH": "/", "en-US": "/" },
+  },
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
     apple: "/icon.svg",
-  },
-  alternates: {
-    canonical: "/",
   },
   robots: {
     index: true,
@@ -92,9 +102,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${figtree.variable} antialiased overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} ${figtree.variable} ${tajawal.variable} antialiased overflow-x-hidden`}
       >
         <Providers>
           {children}
@@ -113,8 +123,8 @@ export default function RootLayout({
                 "https://x.com/athrix_codes",
                 "https://github.com/Atharvsinh-codez/Project-1",
               ],
-              description:
-                "We’re turning your favorite creators into Investable tokens(similar to stocks). Buy, sell, and grow with the creators you believe in.",
+              description: SITE_DESCRIPTION,
+              inLanguage: "ar",
             }),
           }}
         />

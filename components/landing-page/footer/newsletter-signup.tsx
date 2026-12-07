@@ -12,7 +12,7 @@ export default function NewsletterSignup() {
     e.preventDefault();
 
     if (!email.trim()) {
-      toast.error("Please enter your email address");
+      toast.error("يرجى إدخال بريدك الإلكتروني");
       return;
     }
 
@@ -29,15 +29,15 @@ export default function NewsletterSignup() {
       const result = await response.json();
 
       if (!response.ok) {
-        toast.error(result.error || "Something went wrong");
+        toast.error(result.error || "حدث خطأ ما");
         return;
       }
 
-      toast.success("Successfully subscribed to our newsletter!");
+      toast.success("تم اشتراكك في نشرتنا الإخبارية بنجاح!");
       setEmail("");
     } catch (error) {
       console.error("Error subscribing to newsletter:", error);
-      toast.error("Failed to subscribe. Please try again.");
+      toast.error("تعذّر الاشتراك. يرجى المحاولة مرة أخرى.");
     } finally {
       setIsLoading(false);
     }
@@ -62,7 +62,7 @@ export default function NewsletterSignup() {
         >
           <FaArrowTurnDown className="h-3 w-3 sm:h-4 sm:w-4 lg:h-5 rotate-90" />
           <span className="text-xs sm:text-sm lg:text-base">
-            {isLoading ? "..." : "Subscribe"}
+            {isLoading ? "..." : "اشترك"}
           </span>
         </button>
       </div>

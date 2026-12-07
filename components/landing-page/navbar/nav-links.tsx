@@ -2,8 +2,8 @@ import { motion } from "motion/react";
 import Link from "next/link";
 
 const NAV_ITEMS = [
-  { title: "About", link: "/about" },
-  { title: "Contact", link: "/contact" },
+  { title: "عن المنصة", link: "/about" },
+  { title: "تواصل معنا", link: "/contact" },
 ];
 
 /* 1. Define Parent Variants (Entrance Animation) */
@@ -51,14 +51,14 @@ const NavLinks = ({ isMobile = false }: { isMobile?: boolean }) => (
 
           {/* Mobile CSS underline (unchanged) */}
           {isMobile && (
-            <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full w-0 group-hover:w-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]" />
+            <span className="absolute bottom-0 start-0 h-[2px] bg-white rounded-full w-0 group-hover:w-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]" />
           )}
         </Link>
 
         {/* Desktop motion underline */}
         {!isMobile && (
           <motion.div
-            className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full"
+            className="absolute bottom-0 start-0 h-[2px] bg-white rounded-full"
             variants={underlineVariants}
             transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
             // Remove initial="default".

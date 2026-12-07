@@ -39,15 +39,15 @@ const SignupPage = () => {
       },
       {
         onSuccess: () => {
-          toast.success("Account created successfully!", {
-            description: "Redirecting you to login...",
+          toast.success("تم إنشاء الحساب بنجاح!", {
+            description: "جارٍ تحويلك إلى صفحة تسجيل الدخول...",
           });
           // Redirect is handled inside useAuth, or you can do it here manually
         },
         onError: (error) => {
-          toast.error("Registration failed", {
+          toast.error("فشل التسجيل", {
             description:
-              error.message || "Please check your details and try again.",
+              error.message || "يرجى مراجعة بياناتك والمحاولة مرة أخرى.",
           });
         },
       }
@@ -56,9 +56,9 @@ const SignupPage = () => {
 
   return (
     <AuthCard
-      title="Create Account"
-      description="Join us today! Enter your details below."
-      submitLabel="Sign Up"
+      title="إنشاء حساب"
+      description="انضم إلينا اليوم! أدخل بياناتك أدناه."
+      submitLabel="إنشاء الحساب"
       // 4. Bind the correct loading state
       isSubmitting={isRegistering}
     >
@@ -67,7 +67,7 @@ const SignupPage = () => {
           <CustomFormField
             control={form.control}
             name="name"
-            placeholder="Full Name"
+            placeholder="الاسم الكامل"
             autoComplete="name"
             disabled={isRegistering}
           />
@@ -83,16 +83,16 @@ const SignupPage = () => {
             control={form.control}
             name="password"
             type="password"
-            placeholder="Create a password"
+            placeholder="أنشئ كلمة مرور"
             autoComplete="new-password"
-            description="Must start with a letter and contain at least 8 characters."
+            description="يجب أن تبدأ بحرف وأن تحتوي على 8 أحرف على الأقل."
             disabled={isRegistering}
           />
           <CustomFormField
             control={form.control}
             name="confirmPassword"
             type="password"
-            placeholder="Confirm your password"
+            placeholder="أكّد كلمة المرور"
             autoComplete="new-password"
             disabled={isRegistering}
           />

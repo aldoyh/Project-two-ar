@@ -10,30 +10,30 @@ import { TrendingUp, Users, DollarSign, Activity } from "lucide-react";
 // Mock data - will be replaced with real API calls
 const mockStats = [
   {
-    title: "Portfolio Value",
+    title: "قيمة المحفظة",
     value: "$12,450.00",
     change: "+12.5%",
     changeType: "positive" as const,
     icon: DollarSign,
   },
   {
-    title: "Total Tokens",
+    title: "إجمالي الرموز",
     value: "24",
     change: "+3",
     changeType: "positive" as const,
     icon: Users,
   },
   {
-    title: "Active IPOs",
+    title: "الاكتتابات النشطة",
     value: "8",
-    change: "2 ending soon",
+    change: "تنتهي قريباً: 2",
     changeType: "neutral" as const,
     icon: TrendingUp,
   },
   {
-    title: "Transactions",
+    title: "المعاملات",
     value: "156",
-    change: "+12 this week",
+    change: "+12 هذا الأسبوع",
     changeType: "positive" as const,
     icon: Activity,
   },
@@ -44,36 +44,36 @@ const mockFeaturedIPOs = [
     id: "1",
     creator: "Alex Chen",
     name: "TechVision Studios",
-    description: "AI-powered video creation tools for content creators",
+    description: "أدوات إنشاء فيديو بالذكاء الاصطناعي لصنّاع المحتوى",
     progress: 75,
     target: "$500K",
     raised: "$375K",
     daysLeft: 12,
-    category: "Technology",
+    category: "التقنية",
     avatar: "https://placehold.co/40x40?text=AC",
   },
   {
     id: "2",
     creator: "Sarah Johnson",
     name: "FitLife Academy",
-    description: "Personalized fitness and nutrition coaching platform",
+    description: "منصة تدريب ولياقة وتغذية مخصصة",
     progress: 60,
     target: "$300K",
     raised: "$180K",
     daysLeft: 18,
-    category: "Health & Fitness",
+    category: "الصحة واللياقة",
     avatar: "https://placehold.co/40x40?text=SJ",
   },
   {
     id: "3",
     creator: "Marcus Rodriguez",
     name: "GameDev Pro",
-    description: "Professional game development tools and assets",
+    description: "أدوات احترافية لتطوير الألعاب وأصولها",
     progress: 90,
     target: "$750K",
     raised: "$675K",
     daysLeft: 5,
-    category: "Gaming",
+    category: "الألعاب",
     avatar: "https://placehold.co/40x40?text=MR",
   },
 ];
@@ -82,7 +82,7 @@ const mockTrendingCreators = [
   {
     id: "1",
     name: "Emma Davis",
-    category: "Digital Art",
+    category: "الفن الرقمي",
     followers: "125K",
     tokenPrice: "$2.45",
     change: "+15.2%",
@@ -91,7 +91,7 @@ const mockTrendingCreators = [
   {
     id: "2",
     name: "Jordan Lee",
-    category: "Music Production",
+    category: "إنتاج موسيقي",
     followers: "89K",
     tokenPrice: "$3.12",
     change: "+8.7%",
@@ -100,7 +100,7 @@ const mockTrendingCreators = [
   {
     id: "3",
     name: "Priya Patel",
-    category: "Content Creation",
+    category: "صناعة المحتوى",
     followers: "67K",
     tokenPrice: "$1.89",
     change: "-2.1%",
@@ -117,10 +117,10 @@ export default function DashboardPage() {
       <div className="flex items-center justify-between mb-12">
         <div>
           <h1 className="text-5xl font-semibold tracking-tight text-zinc-900">
-            Dashboard
+            لوحة التحكم
           </h1>
           <p className="text-zinc-400 mt-1 text-lg">
-            Your creator investments, all in one place.
+            استثماراتك في المبدعين، كلها في مكان واحد.
           </p>
         </div>
       </div>
@@ -132,15 +132,15 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      {/* Featured IPOs Section */}
+      {/* الاكتتابات المميزة Section */}
       <div>
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-3xl font-medium text-zinc-900">
-              Featured IPOs
+              الاكتتابات المميزة
             </h2>
             <p className="text-zinc-400 mt-1">
-              Discover new creator opportunities before they go public.
+              اكتشف فرص المبدعين الجديدة قبل طرحها للعامة.
             </p>
           </div>
         </div>
@@ -151,15 +151,15 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Trending Creators Section */}
+      {/* المبدعون الرائجون Section */}
       <div>
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-3xl font-medium text-zinc-900">
-              Trending Creators
+              المبدعون الرائجون
             </h2>
             <p className="text-zinc-400 mt-1">
-              Creators gaining momentum in the market.
+              مبدعون يكتسبون زخماً في السوق.
             </p>
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function DashboardPage() {
                   </h3>
                   <p className="text-sm text-zinc-500">{creator.category}</p>
                   <p className="text-xs text-zinc-400">
-                    {creator.followers} followers
+                    {creator.followers} متابع
                   </p>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
                   </p>
                 </div>
                 <button className="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-100 transition-colors">
-                  View
+                  عرض
                 </button>
               </div>
             </div>

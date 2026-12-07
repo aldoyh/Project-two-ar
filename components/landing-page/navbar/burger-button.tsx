@@ -8,7 +8,7 @@ const BurgerButton = ({
   <button
     onClick={toggle}
     className="flex flex-col gap-1 p-2 hover:bg-zinc-800 rounded-lg transition-colors duration-200"
-    aria-label="Toggle mobile menu"
+    aria-label="تبديل القائمة"
   >
     <div
       className={`w-5 h-0.5 bg-white transition-all duration-300 ${
