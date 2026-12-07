@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { z, ZodError } from "zod";
 
 const newsletterSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().email("يرجى إدخال بريد إلكتروني صحيح"),
 });
 
 // POST - Subscribe to newsletter
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message || "Invalid email address" },
+        { error: error.issues[0]?.message || "بريد إلكتروني غير صالح" },
         { status: 400 }
       );
     }
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
 
     console.error("Error subscribing to newsletter:", error);
     return NextResponse.json(
-      { error: "Failed to subscribe. Please try again." },
+      { error: "تعذّر الاشتراك. يرجى المحاولة مرة أخرى." },
       { status: 500 }
     );
   }

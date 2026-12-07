@@ -29,17 +29,17 @@ const LoginPage = () => {
     // We pass the form data to the login function
     login(data, {
       onSuccess: () => {
-        toast.success("Welcome back!", {
-          description: "You have successfully logged in.",
+        toast.success("مرحباً بعودتك!", {
+          description: "تم تسجيل دخولك بنجاح.",
         });
         // Note: Redirection is handled inside useAuth's onSuccess
       },
       onError: (error) => {
         // 3. Handle Errors
         // Display the specific error message from the backend (e.g., "Invalid credentials")
-        toast.error("Login failed", {
+        toast.error("فشل تسجيل الدخول", {
           description:
-            error.message || "Something went wrong. Please try again.",
+            error.message || "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
         });
 
         // Optional: Reset password field on error for better UX
@@ -50,9 +50,9 @@ const LoginPage = () => {
 
   return (
     <AuthCard
-      title="Login"
-      description="Welcome back! Enter your credentials to continue."
-      submitLabel="Sign In"
+      title="تسجيل الدخول"
+      description="مرحباً بعودتك! أدخل بياناتك للمتابعة."
+      submitLabel="تسجيل الدخول"
       // 4. Bind Loading State
       // We use isLoggingIn from TanStack Query instead of form.formState.isSubmitting
       isSubmitting={isLoggingIn}
@@ -73,7 +73,7 @@ const LoginPage = () => {
             type="password"
             placeholder="••••••••"
             autoComplete="current-password"
-            description="Must be between 6–32 characters."
+            description="يجب أن تتراوح كلمة المرور بين 6 و32 حرفاً."
             disabled={isLoggingIn}
           />
         </FieldGroup>

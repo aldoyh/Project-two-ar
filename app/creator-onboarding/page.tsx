@@ -37,47 +37,47 @@ import StepReview from "@/components/onboarding/steps/review";
 const STEPS = [
   {
     id: 1,
-    title: "Creator Identity",
+    title: "هوية المبدع",
     description:
-      "Tell us who you are, what you make, and why people should care.",
+      "أخبرنا من أنت، وماذا تُنتج، ولماذا ينبغي للناس أن يهتموا بك.",
     longDescription:
-      "Share your basic info, creator handle, bio, and category. This helps us verify you're a real creator and sets the foundation for your token launch.",
+      "شارك معلوماتك الأساسية واسم المستخدم والسيرة الذاتية والفئة. يساعدنا ذلك على التحقق من أنك مبدع حقيقي، ويرسي الأساس لإطلاق رمزك.",
     icon: User,
     schema: step1Schema,
   },
   {
     id: 2,
-    title: "Token Blueprint",
-    description: "Shape your token’s purpose, story, and economic vibe.",
+    title: "مخطط الرمز",
+    description: "حدّد هدف رمزك وقصته وطابعه الاقتصادي.",
     longDescription:
-      "Define your token name, symbol, pitch, funding goal, and supply for your IPO. This is where you set the narrative behind your creator token and why fans should back you.",
+      "حدّد اسم رمزك ورمزه وعرضه التعريفي وهدف التمويل والمعروض لاكتتابك. هنا تضع السرد الذي يقف خلف رمز المبدع، ولماذا يجب على المعجبين دعمك.",
     icon: Coins,
     schema: step2Schema,
   },
   {
     id: 3,
-    title: "Social Proof",
-    description: "Connect your real audience — show us the clout.",
+    title: "الدليل الاجتماعي",
+    description: "اربط جمهورك الحقيقي، وأرنا حضورك.",
     longDescription:
-      "Link your social platforms so we can verify your creator presence. This helps fans trust your token and ensures your IPO reaches the right people.",
+      "اربط منصاتك الاجتماعية لنتمكن من التحقق من حضورك كمبدع. يساعد ذلك المعجبين على الثقة برمزك، ويضمن وصول اكتتابك إلى الجمهور المناسب.",
     icon: Share2,
     schema: step3Schema,
   },
   {
     id: 4,
-    title: "Verification Check",
-    description: "Upload documents and prove you're the real deal.",
+    title: "التحقق من الهوية",
+    description: "ارفع المستندات وأثبت أنك المبدع الحقيقي.",
     longDescription:
-      "Submit identity documents and any necessary creator/business proofs. This keeps the platform safe, legit, and prevents impersonation or fake creator launches.",
+      "قدّم مستندات الهوية وأي إثباتات ضرورية للمبدع أو النشاط التجاري. يحافظ ذلك على أمان المنصة ومصداقيتها، ويمنع الانتحال أو إطلاق مبدعين وهميين.",
     icon: FileText,
     schema: step4Schema,
   },
   {
     id: 5,
-    title: "Final Review",
-    description: "Look everything over before going live.",
+    title: "المراجعة النهائية",
+    description: "راجع كل شيء قبل النشر.",
     longDescription:
-      "Confirm all your details, approve your information, and verify content ownership. Once you're ready, your IPO setup moves into the approval pipeline.",
+      "أكّد جميع تفاصيلك ووافق على معلوماتك وتحقق من ملكية المحتوى. وعندما تكون جاهزاً، تنتقل إعدادات اكتتابك إلى مرحلة الموافقة.",
     icon: CheckCircle2,
     schema: null,
   },
@@ -137,9 +137,9 @@ export default function OnboardingPage() {
     <FormProvider {...methods}>
       <div className="flex h-screen w-full font-sans text-slate-900 p-10 bg-[#f9efe3] overflow-hidden">
         <img
-          className="masked-img absolute top-0 left-0"
+          className="masked-img absolute top-0 start-0"
           src="/images/hero/hero-image.jpg"
-          alt="Hero Background"
+          alt="الخلفية"
         />
         <OnboardingSidebar steps={STEPS} currentStep={currentStep} />
 
@@ -148,7 +148,7 @@ export default function OnboardingPage() {
             {/* Header */}
             <div className="mb-8">
               <span className="text-[#f1a13e] font-bold text-xs uppercase tracking-wide">
-                Step {currentStep} / {STEPS.length}
+                الخطوة {currentStep} من {STEPS.length}
               </span>
               <h2 className="text-4xl font-bold my-2">
                 {STEPS[currentStep - 1].title}
@@ -179,31 +179,31 @@ export default function OnboardingPage() {
                       <CustomFormField
                         control={control}
                         name="tokenName"
-                        label="Token Name"
+                        label="اسم الرمز"
                       />
                       <CustomFormField
                         control={control}
                         name="tokenSymbol"
-                        label="Symbol"
+                        label="الرمز"
                         className="uppercase"
                       />
                       <CustomFormField
                         control={control}
                         name="tokenPitch"
-                        label="Pitch"
+                        label="العرض التعريفي"
                         fieldType="textarea"
                         className="col-span-2"
                       />
                       <CustomFormField
                         control={control}
                         name="fundingGoal"
-                        label="Funding Goal ($)"
+                        label="هدف التمويل ($)"
                         type="number"
                       />
                       <CustomFormField
                         control={control}
                         name="icoSupply"
-                        label="Initial Supply"
+                        label="المعروض الأولي"
                         type="number"
                       />
                     </div>
@@ -237,11 +237,11 @@ export default function OnboardingPage() {
                             htmlFor="terms"
                             className="text-sm font-bold text-zinc-900 leading-none cursor-pointer"
                           >
-                            Ownership Declaration
+                            إقرار بالملكية
                           </label>
                           <p className="text-sm text-zinc-700">
-                            I declare that I own the content associated with
-                            this profile and agree to the Terms of Service.
+                            أُقرّ بأنني أملك المحتوى المرتبط بهذا
+                            الملف، وأوافق على شروط الخدمة.
                           </p>
                         </div>
                       </div>
@@ -270,7 +270,7 @@ export default function OnboardingPage() {
                       : "cursor-pointer border-2 border-zinc-200 rounded-md px-7 py-5 font-bold text-zinc-900 flex gap-2 items-center hover:bg-zinc-50 transition-colors bg-white"
                   }
                 >
-                  Go Back
+                  رجوع
                 </Button>
 
                 {currentStep < STEPS.length ? (
@@ -279,7 +279,7 @@ export default function OnboardingPage() {
                     onClick={nextStep}
                     className="cursor-pointer px-5 py-2 md:px-7 md:py-5 bg-[#fcb65a] rounded-md font-semibold text-zinc-900 border-2 border-[#fcb65a] hover:bg-transparent hover:border-zinc-300 transition-all text-sm md:text-base"
                   >
-                    Continue
+                    متابعة
                   </Button>
                 ) : (
                   <Button
@@ -290,7 +290,7 @@ export default function OnboardingPage() {
                     {isSubmitting ? (
                       <Loader2 className="animate-spin" />
                     ) : (
-                      "Submit Application"
+                      "إرسال الطلب"
                     )}
                   </Button>
                 )}

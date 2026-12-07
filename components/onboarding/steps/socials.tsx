@@ -5,8 +5,8 @@ import { OnboardingFormData } from "@/lib/schemas/onboarding-schema";
 import { CustomFormField } from "@/components/ui/custom-form-field";
 
 const PLATFORMS = [
-  { label: "Twitter", value: "twitter" },
-  { label: "Instagram", value: "instagram" },
+  { label: "تويتر", value: "twitter" },
+  { label: "إنستغرام", value: "instagram" },
   { label: "YouTube", value: "youtube" },
 ];
 
@@ -31,21 +31,21 @@ export const StepSocials = () => {
             <CustomFormField
               control={control}
               name={`socials.${index}.platform`}
-              label="Platform"
+              label="المنصة"
               fieldType="select"
               options={PLATFORMS}
-              placeholder="Select"
+              placeholder="اختر"
             />
             <CustomFormField
               control={control}
               name={`socials.${index}.handle`}
-              label="Handle"
+              label="اسم المستخدم"
               placeholder="@username"
             />
             <CustomFormField
               control={control}
               name={`socials.${index}.url`}
-              label="URL"
+              label="الرابط"
               placeholder="https://..."
             />
           </div>
@@ -65,7 +65,7 @@ export const StepSocials = () => {
         onClick={() => append({ platform: "twitter", handle: "", url: "" })}
         className="w-full border-dashed"
       >
-        <Plus size={16} className="mr-2" /> Add Social
+        <Plus size={16} className="me-2" /> Add Social
       </Button>
 
       {errors.socials?.root && (

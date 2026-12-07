@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const waitlistSchema = z.object({
-  email: z.email("Please enter a valid email address"),
+  email: z.email("يرجى إدخال بريد إلكتروني صحيح"),
 });
 
 type WaitlistFormData = z.infer<typeof waitlistSchema>;
@@ -117,15 +117,15 @@ export default function WaitlistForm({
       const result = await response.json();
 
       if (!response.ok) {
-        toast.error(result.error || "Something went wrong");
+        toast.error(result.error || "حدث خطأ ما");
         return;
       }
 
       // Success - user is now on the waitlist
       if (result.alreadyVerified) {
-        toast.info("You're already on the waitlist!");
+        toast.info("أنت مسجَّل بالفعل في قائمة الانتظار!");
       } else {
-        toast.success("Welcome to the waitlist! 🎉");
+        toast.success("أهلاً بك في قائمة الانتظار! 🎉");
       }
 
       reset({ email: "" });
@@ -141,7 +141,7 @@ export default function WaitlistForm({
       }
     } catch (error) {
       console.error("Error joining waitlist:", error);
-      toast.error("Failed to join. Please try again.");
+      toast.error("تعذّر الانضمام. يرجى المحاولة مرة أخرى.");
     } finally {
       setIsLoading(false);
     }
@@ -151,7 +151,7 @@ export default function WaitlistForm({
   const onVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (otp.length !== 6) {
-      toast.error("Please enter a valid 6-digit code");
+      toast.error("يرجى إدخال رمز مكوَّن من 6 أرقام");
       return;
     }
 
@@ -167,7 +167,7 @@ export default function WaitlistForm({
       const result = await response.json();
 
       if (!response.ok) {
-        toast.error(result.error || "Verification failed");
+        toast.error(result.error || "فشل التحقق");
         return;
       }
 
@@ -176,7 +176,7 @@ export default function WaitlistForm({
       reset({ email: "" }); // Explicitly reset email to empty
       setStep("email"); // Reset to email step
 
-      toast.success("Welcome to the waitlist!");
+      toast.success("أهلاً بك في قائمة الانتظار!");
       onSuccess?.();
 
       // Update count
@@ -189,7 +189,7 @@ export default function WaitlistForm({
       }
     } catch (error) {
       console.error("Error verifying OTP:", error);
-      toast.error("Verification failed. Please try again.");
+      toast.error("فشل التحقق. يرجى المحاولة مرة أخرى.");
     } finally {
       setIsLoading(false);
     }
@@ -214,7 +214,7 @@ export default function WaitlistForm({
                 <Input
                   id="waitlist-email-input"
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="أدخل بريدك الإلكتروني"
                   style={{ scrollMarginTop: "40vh" }}
                   {...register("email")}
                   className={`${commonInputStyles} ${errors.email ? "border-red-500 focus-visible:ring-red-500" : ""
@@ -222,14 +222,14 @@ export default function WaitlistForm({
                   disabled={isLoading}
                 />
                 {errors.email && (
-                  <p className="mt-2 text-sm text-red-600 text-center sm:text-left animate-fade-in">
+                  <p className="mt-2 text-sm text-red-600 text-center sm:text-start animate-fade-in">
                     {errors.email.message}
                   </p>
                 )}
               </div>
               <Button type="submit" disabled={isLoading} className={commonButtonStyles}>
                 <span className="flex items-center gap-2">
-                  {isLoading ? "Sending..." : "Join Waitlist"}
+                  {isLoading ? "جارٍ الإرسال..." : "انضم لقائمة الانتظار"}
                   {!isLoading && (
                     <svg className="w-4 h-4 animate-pulse" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -249,20 +249,20 @@ export default function WaitlistForm({
                 <Input
                   type="text"
                   maxLength={6}
-                  placeholder="Enter verification code"
+                  placeholder="أدخل رمز التحقق"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} // Only allow numbers
                   className={`${commonInputStyles} tracking-[0.5em] font-mono text-center placeholder:font-sans placeholder:tracking-normal placeholder:text-zinc-400`}
                   disabled={isLoading}
                   autoFocus
                 />
-                <p className="mt-2 text-xs text-zinc-500 text-center sm:text-left">
-                  Sent to {getValues("email")} • <button type="button" onClick={() => setStep("email")} className="underline hover:text-[#FF2F00]">Change email</button>
+                <p className="mt-2 text-xs text-zinc-500 text-center sm:text-start">
+                  أُرسل إلى {getValues("email")} • <button type="button" onClick={() => setStep("email")} className="underline hover:text-[#FF2F00]">تغيير البريد</button>
                 </p>
               </div>
               <Button type="submit" disabled={isLoading || otp.length < 6} className={commonButtonStyles}>
                 <span className="flex items-center gap-2">
-                  {isLoading ? "Verifying..." : "Verify & Join"}
+                  {isLoading ? "جارٍ التحقق..." : "تحقّق وانضم"}
                 </span>
               </Button>
             </form>
@@ -278,9 +278,9 @@ export default function WaitlistForm({
             </div>
             <div className="w-px h-8 bg-linear-to-b from-transparent via-zinc-300 to-transparent group-hover:via-[#F2723B] transition-colors duration-300"></div>
             <span className="text-zinc-700 font-semibold text-base animate-fade-in group-hover:text-zinc-900 transition-colors duration-300">
-              {count === 1 ? "person" : "people"} joined
+              {count === 1 ? "شخص" : "شخصاً"} انضم إلينا
             </span>
-            <div className="absolute top-2 right-2 w-1 h-1 bg-[#F2723B] rounded-full animate-ping opacity-40"></div>
+            <div className="absolute top-2 end-2 w-1 h-1 bg-[#F2723B] rounded-full animate-ping opacity-40"></div>
           </div>
         )}
       </div>
@@ -294,7 +294,7 @@ export default function WaitlistForm({
         <form onSubmit={handleSubmit(onRequestOtp)} className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <Input
-              placeholder="Enter your email"
+              placeholder="أدخل بريدك الإلكتروني"
               {...register("email")}
               disabled={isLoading}
               className={`h-12 ${errors.email ? "border-red-500" : ""}`}
@@ -302,14 +302,14 @@ export default function WaitlistForm({
             {errors.email && <p className="mt-2 text-sm text-red-600">{errors.email.message}</p>}
           </div>
           <Button type="submit" disabled={isLoading} className={commonButtonStyles}>
-            {isLoading ? "Sending..." : "Join Waitlist"}
+            {isLoading ? "جارٍ الإرسال..." : "انضم لقائمة الانتظار"}
           </Button>
         </form>
       ) : (
         <form onSubmit={onVerifyOtp} className="flex flex-col sm:flex-row gap-4 animate-in fade-in slide-in-from-bottom-2">
           <div className="flex-1">
             <Input
-              placeholder="Enter code"
+              placeholder="أدخل الرمز"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               className="h-12 tracking-widest text-center"
@@ -317,10 +317,10 @@ export default function WaitlistForm({
               disabled={isLoading}
               autoFocus
             />
-            <p className="mt-2 text-xs text-zinc-500 text-center">Check your email for the code</p>
+            <p className="mt-2 text-xs text-zinc-500 text-center">تحقّق من بريدك الإلكتروني للحصول على الرمز</p>
           </div>
           <Button type="submit" disabled={isLoading} className={commonButtonStyles}>
-            {isLoading ? "Verifying..." : "Verify Code"}
+            {isLoading ? "جارٍ التحقق..." : "تحقّق من الرمز"}
           </Button>
         </form>
       )}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Onboarding | Creator Platform",
-  description: "Join the creator economy.",
+  title: "إعداد المبدع | منصة المبدعين",
+  description: "انضم إلى اقتصاد المبدعين.",
 };
 
 export default function OnboardingLayout({

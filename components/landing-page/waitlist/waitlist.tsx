@@ -54,8 +54,8 @@ export default function Waitlist() {
               <div className="absolute inset-0 bg-gradient-to-r from-[#F2723B]/10 via-[#FF2F00]/5 to-[#F2723B]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Decorative elements */}
-              <div className="absolute top-0 left-0 w-20 h-20 bg-[#F2723B]/20 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2" />
-              <div className="absolute bottom-0 right-0 w-24 h-24 bg-[#FF2F00]/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+              <div className="absolute top-0 start-0 w-20 h-20 bg-[#F2723B]/20 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute bottom-0 end-0 w-24 h-24 bg-[#FF2F00]/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
 
               {/* Content */}
               <div className="relative z-10 flex items-center gap-4">

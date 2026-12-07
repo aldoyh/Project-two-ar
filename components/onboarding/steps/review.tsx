@@ -23,7 +23,7 @@ const ReviewRow = ({
     )}
   >
     <span className="text-zinc-500 text-sm">{label}</span>
-    <span className="text-zinc-900 font-medium text-sm text-right break-words max-w-full sm:max-w-[60%]">
+    <span className="text-zinc-900 font-medium text-sm text-end break-words max-w-full sm:max-w-[60%]">
       {value || <span className="text-zinc-300 italic">Not provided</span>}
     </span>
   </div>
@@ -58,30 +58,30 @@ const StepReview = () => {
   return (
     <div className="space-y-6">
       {/* 1. Identity Section */}
-      <ReviewSection title="Creator Identity" icon={User}>
-        <ReviewRow label="Full Name" value={data.fullName} />
-        <ReviewRow label="Handle" value={`@${data.creatorHandle}`} />
+      <ReviewSection title="هوية المبدع" icon={User}>
+        <ReviewRow label="الاسم الكامل" value={data.fullName} />
+        <ReviewRow label="اسم المستخدم" value={`@${data.creatorHandle}`} />
         <ReviewRow
-          label="Category"
+          label="الفئة"
           value={<span className="capitalize">{data.category}</span>}
         />
         <ReviewRow
-          label="Wallet"
+          label="المحفظة"
           value={<span className="font-mono text-xs">{data.wallet}</span>}
         />
         <ReviewRow
-          label="Bio"
+          label="السيرة الذاتية"
           value={data.bio}
-          className="flex-col sm:items-start sm:text-left"
+          className="flex-col sm:items-start sm:text-start"
         />
       </ReviewSection>
 
       {/* 2. Token Blueprint */}
-      <ReviewSection title="Token Blueprint" icon={Coins}>
-        <ReviewRow label="Token Name" value={data.tokenName} />
-        <ReviewRow label="Symbol" value={data.tokenSymbol} />
+      <ReviewSection title="مخطط الرمز" icon={Coins}>
+        <ReviewRow label="اسم الرمز" value={data.tokenName} />
+        <ReviewRow label="الرمز" value={data.tokenSymbol} />
         <ReviewRow
-          label="Funding Goal"
+          label="هدف التمويل"
           value={
             data.fundingGoal
               ? `$${Number(data.fundingGoal).toLocaleString()}`
@@ -89,18 +89,18 @@ const StepReview = () => {
           }
         />
         <ReviewRow
-          label="Initial Supply"
+          label="المعروض الأولي"
           value={data.icoSupply ? Number(data.icoSupply).toLocaleString() : "-"}
         />
         <ReviewRow
-          label="Pitch"
+          label="العرض التعريفي"
           value={data.tokenPitch}
-          className="flex-col sm:items-start sm:text-left"
+          className="flex-col sm:items-start sm:text-start"
         />
       </ReviewSection>
 
       {/* 3. Socials */}
-      <ReviewSection title="Social Connections" icon={Share2}>
+      <ReviewSection title="روابط التواصل" icon={Share2}>
         {data.socials && data.socials.length > 0 ? (
           data.socials.map((social, index) => (
             <div
@@ -126,7 +126,7 @@ const StepReview = () => {
       </ReviewSection>
 
       {/* 4. Documents */}
-      <ReviewSection title="Verification Documents" icon={FileText}>
+      <ReviewSection title="مستندات التحقق" icon={FileText}>
         {data.documents && data.documents.length > 0 ? (
           data.documents.map((doc, index) => (
             <div

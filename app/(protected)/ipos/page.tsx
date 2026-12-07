@@ -10,14 +10,14 @@ const mockIPOs = [
     creator: "Alex Chen",
     name: "TechVision Studios",
     description:
-      "AI-powered video creation tools for content creators. Revolutionizing how creators produce and edit video content with machine learning.",
+      "أدوات إنشاء فيديو بالذكاء الاصطناعي لصنّاع المحتوى، تُحدث ثورة في طريقة إنتاج الفيديو وتحريره بالتعلّم الآلي.",
     progress: 75,
     target: "$500K",
     raised: "$375K",
     minInvestment: "$100",
     maxInvestment: "$50K",
     daysLeft: 12,
-    category: "Technology",
+    category: "التقنية",
     avatar: "https://placehold.co/48x48?text=AC",
     backers: 247,
     valuation: "$2.5M",
@@ -27,14 +27,14 @@ const mockIPOs = [
     creator: "Sarah Johnson",
     name: "FitLife Academy",
     description:
-      "Personalized fitness and nutrition coaching platform. Using AI to create custom workout plans and meal prep guidance.",
+      "منصة تدريب ولياقة وتغذية مخصصة، تستخدم الذكاء الاصطناعي لإنشاء خطط تمرين مخصصة وإرشادات لتحضير الوجبات.",
     progress: 60,
     target: "$300K",
     raised: "$180K",
     minInvestment: "$50",
     maxInvestment: "$25K",
     daysLeft: 18,
-    category: "Health & Fitness",
+    category: "الصحة واللياقة",
     avatar: "https://placehold.co/48x48?text=SJ",
     backers: 189,
     valuation: "$1.8M",
@@ -44,14 +44,14 @@ const mockIPOs = [
     creator: "Marcus Rodriguez",
     name: "GameDev Pro",
     description:
-      "Professional game development tools and assets marketplace. Connecting indie developers with high-quality game assets and tools.",
+      "سوق احترافي لأدوات تطوير الألعاب وأصولها، يربط المطورين المستقلين بأصول وأدوات عالية الجودة.",
     progress: 90,
     target: "$750K",
     raised: "$675K",
     minInvestment: "$200",
     maxInvestment: "$100K",
     daysLeft: 5,
-    category: "Gaming",
+    category: "الألعاب",
     avatar: "https://placehold.co/48x48?text=MR",
     backers: 456,
     valuation: "$4.2M",
@@ -61,14 +61,14 @@ const mockIPOs = [
     creator: "Priya Patel",
     name: "ContentFlow",
     description:
-      "All-in-one content management and scheduling platform for social media creators. Streamline your content workflow.",
+      "منصة متكاملة لإدارة المحتوى وجدولته لصنّاع محتوى منصات التواصل، تبسّط سير عملك.",
     progress: 45,
     target: "$400K",
     raised: "$180K",
     minInvestment: "$75",
     maxInvestment: "$30K",
     daysLeft: 22,
-    category: "Content Creation",
+    category: "صناعة المحتوى",
     avatar: "https://placehold.co/48x48?text=PP",
     backers: 134,
     valuation: "$2.1M",
@@ -78,14 +78,14 @@ const mockIPOs = [
     creator: "David Kim",
     name: "MusicMaster AI",
     description:
-      "AI-powered music production and mixing tools. Democratizing professional music production for creators worldwide.",
+      "أدوات إنتاج وخلط موسيقي بالذكاء الاصطناعي، تتيح الإنتاج الموسيقي الاحترافي لجميع المبدعين حول العالم.",
     progress: 30,
     target: "$600K",
     raised: "$180K",
     minInvestment: "$150",
     maxInvestment: "$75K",
     daysLeft: 28,
-    category: "Music Production",
+    category: "إنتاج موسيقي",
     avatar: "https://placehold.co/48x48?text=DK",
     backers: 98,
     valuation: "$3.0M",
@@ -94,17 +94,17 @@ const mockIPOs = [
 
 export default function IPOsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All Categories");
+  const [selectedCategory, setSelectedCategory] = useState("كل الفئات");
   const [sortBy, setSortBy] = useState("daysLeft");
 
   const categories = [
-    "All Categories",
-    "Technology",
-    "Health & Fitness",
-    "Gaming",
-    "Content Creation",
-    "Music Production",
-    "Digital Art",
+    "كل الفئات",
+    "التقنية",
+    "الصحة واللياقة",
+    "الألعاب",
+    "صناعة المحتوى",
+    "إنتاج موسيقي",
+    "الفن الرقمي",
   ];
 
   const filteredIPOs = mockIPOs.filter((ipo) => {
@@ -113,7 +113,7 @@ export default function IPOsPage() {
       ipo.creator.toLowerCase().includes(searchQuery.toLowerCase()) ||
       ipo.description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory =
-      selectedCategory === "All Categories" ||
+      selectedCategory === "كل الفئات" ||
       ipo.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
@@ -140,10 +140,10 @@ export default function IPOsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-5xl font-semibold tracking-tight text-zinc-900">
-            Initial Public Offerings
+            الطرح العام الأولي
           </h1>
           <p className="text-zinc-400 text-lg mt-1">
-            Invest in creator ventures before they go public.
+            استثمر في مشاريع المبدعين قبل طرحها للعامة.
           </p>
         </div>
       </div>
@@ -152,13 +152,13 @@ export default function IPOsPage() {
       <div className="flex flex-col sm:flex-row gap-4">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
+          <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
             type="text"
-            placeholder="Search IPOs..."
+            placeholder="ابحث عن اكتتابات..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F2723B] focus:border-[#F2723B]"
+            className="w-full ps-10 pe-4 py-2.5 border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F2723B] focus:border-[#F2723B]"
           />
         </div>
 
@@ -167,7 +167,7 @@ export default function IPOsPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-[#F2723B] focus:border-[#F2723B]"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-[#F2723B] focus:border-[#F2723B]"
           >
             {categories.map((category) => (
               <option key={category} value={category}>
@@ -175,7 +175,7 @@ export default function IPOsPage() {
               </option>
             ))}
           </select>
-          <Filter className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
+          <Filter className="absolute end-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
         </div>
 
         {/* Sort */}
@@ -183,11 +183,11 @@ export default function IPOsPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-[#F2723B] focus:border-{#F2723B]"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-[#F2723B] focus:border-{#F2723B]"
           >
-            <option value="daysLeft">Ending Soon</option>
-            <option value="progress">Most Funded</option>
-            <option value="raised">Highest Raised</option>
+            <option value="daysLeft">ينتهي قريباً</option>
+            <option value="progress">الأكثر تمويلاً</option>
+            <option value="raised">الأعلى جمعاً</option>
           </select>
         </div>
       </div>
@@ -195,7 +195,7 @@ export default function IPOsPage() {
       {/* IPO Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="rounded-3xl bg-[#F2723B] p-7">
-          <p className="text-lg font-medium text-gray-200">Active IPOs</p>
+          <p className="text-lg font-medium text-gray-200">الاكتتابات النشطة</p>
           <p className="text-[2.8rem] font-bold text-white mt-1">12</p>
           <p className="text-sm text-[#f7e1c5] mt-2">3 ending this week</p>
         </div>
@@ -282,10 +282,10 @@ export default function IPOsPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1 text-sm text-zinc-500">
                 <Clock className="h-4 w-4" />
-                <span>{ipo.daysLeft} days left</span>
+                <span>متبقي {ipo.daysLeft} يوماً</span>
               </div>
               <button className="rounded-lg bg-[#F2723B] px-4 py-2 text-sm font-medium text-white hover:bg-[#f2723be1] transition-colors">
-                Participate
+                شارك
               </button>
             </div>
           </div>

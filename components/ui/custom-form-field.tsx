@@ -137,14 +137,14 @@ export const CustomFormField = <T extends FieldValues>({
 
           {/* Description */}
           {description && (
-            <FieldDescription className="mt-1 text-xs text-zinc-500 ml-1 leading-relaxed">
+            <FieldDescription className="mt-1 text-xs text-zinc-500 ms-1 leading-relaxed">
               {description}
             </FieldDescription>
           )}
 
           {/* Error Message */}
           {fieldState.invalid && (
-            <FieldError errors={[fieldState.error]} className="ml-1" />
+            <FieldError errors={[fieldState.error]} className="ms-1" />
           )}
         </Field>
       )}

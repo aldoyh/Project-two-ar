@@ -6,8 +6,8 @@ const HeroLogos = () => {
       {/* YouTube */}
       <FloatingLogo
         src="/images/hero/Youtube.png"
-        alt="Youtube logo"
-        className="absolute h-[60px] md:h-[120px] top-[15%] left-[5%] md:top-[18%] md:left-[12%]"
+        alt="شعار يوتيوب"
+        className="absolute h-[60px] md:h-[120px] top-[15%] start-[5%] md:top-[18%] md:start-[12%]"
         animateY={28}
         animateX={10}
         rotate={10}
@@ -19,8 +19,8 @@ const HeroLogos = () => {
       {/* Instagram */}
       <FloatingLogo
         src="/images/hero/Instagram.png"
-        alt="Instagram logo"
-        className="absolute h-[50px] md:h-[100px] top-[10%] right-[5%] md:top-[8%] md:right-[14%]"
+        alt="شعار إنستغرام"
+        className="absolute h-[50px] md:h-[100px] top-[10%] end-[5%] md:top-[8%] md:end-[14%]"
         animateY={32}
         animateX={-12}
         rotate={14}
@@ -32,8 +32,8 @@ const HeroLogos = () => {
       {/* Spotify */}
       <FloatingLogo
         src="/images/hero/Spotify.png"
-        alt="Spotify logo"
-        className="absolute h-[65px] md:h-[130px] top-[55%] left-[2%] md:top-[62%] md:left-[6%]"
+        alt="شعار سبوتيفاي"
+        className="absolute h-[65px] md:h-[130px] top-[55%] start-[2%] md:top-[62%] md:start-[6%]"
         animateY={38}
         animateX={14}
         rotate={18}
@@ -45,8 +45,8 @@ const HeroLogos = () => {
       {/* Twitch */}
       <FloatingLogo
         src="/images/hero/Twitch.png"
-        alt="Twitch logo"
-        className="absolute h-[70px] md:h-[135px] top-[60%] right-[2%] md:top-[70%] md:right-[3%]"
+        alt="شعار تويتش"
+        className="absolute h-[70px] md:h-[135px] top-[60%] end-[2%] md:top-[70%] md:end-[3%]"
         animateY={42}
         animateX={-16}
         rotate={20}

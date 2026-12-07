@@ -9,7 +9,7 @@ const mockTokens = [
   {
     id: "1",
     creator: "Emma Davis",
-    category: "Digital Art",
+    category: "الفن الرقمي",
     price: "$2.45",
     change: "+$0.23",
     changePercent: "+10.4%",
@@ -20,7 +20,7 @@ const mockTokens = [
   {
     id: "2",
     creator: "Jordan Lee",
-    category: "Music Production",
+    category: "إنتاج موسيقي",
     price: "$3.12",
     change: "+$0.27",
     changePercent: "+9.5%",
@@ -31,7 +31,7 @@ const mockTokens = [
   {
     id: "3",
     creator: "Priya Patel",
-    category: "Content Creation",
+    category: "صناعة المحتوى",
     price: "$1.89",
     change: "-$0.04",
     changePercent: "-2.1%",
@@ -42,7 +42,7 @@ const mockTokens = [
   {
     id: "4",
     creator: "Marcus Rodriguez",
-    category: "Gaming",
+    category: "الألعاب",
     price: "$4.67",
     change: "+$0.45",
     changePercent: "+10.7%",
@@ -53,7 +53,7 @@ const mockTokens = [
   {
     id: "5",
     creator: "Sarah Johnson",
-    category: "Health & Fitness",
+    category: "الصحة واللياقة",
     price: "$2.98",
     change: "+$0.15",
     changePercent: "+5.3%",
@@ -64,25 +64,25 @@ const mockTokens = [
 ];
 
 const categories = [
-  "All Categories",
-  "Digital Art",
-  "Music Production",
-  "Content Creation",
-  "Gaming",
-  "Health & Fitness",
-  "Technology",
-  "Writing",
+  "كل الفئات",
+  "الفن الرقمي",
+  "إنتاج موسيقي",
+  "صناعة المحتوى",
+  "الألعاب",
+  "الصحة واللياقة",
+  "التقنية",
+  "الكتابة",
 ];
 
 export default function MarketPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All Categories");
+  const [selectedCategory, setSelectedCategory] = useState("كل الفئات");
   const [sortBy, setSortBy] = useState("marketCap");
 
   const filteredTokens = mockTokens.filter((token) => {
     const matchesSearch = token.creator.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          token.category.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = selectedCategory === "All Categories" || token.category === selectedCategory;
+    const matchesCategory = selectedCategory === "كل الفئات" || token.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -95,7 +95,7 @@ export default function MarketPage() {
             Market
           </h1>
           <p className="text-zinc-500 mt-1">
-            Discover and trade creator tokens.
+            اكتشف رموز المبدعين وتداولها.
           </p>
         </div>
       </div>
@@ -104,13 +104,13 @@ export default function MarketPage() {
       <div className="flex flex-col sm:flex-row gap-4">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
+          <Search className="absolute start-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
             type="text"
-            placeholder="Search creators..."
+            placeholder="ابحث عن مبدعين..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="w-full ps-10 pe-4 py-2.5 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           />
         </div>
 
@@ -119,7 +119,7 @@ export default function MarketPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
             {categories.map((category) => (
               <option key={category} value={category}>
@@ -127,7 +127,7 @@ export default function MarketPage() {
               </option>
             ))}
           </select>
-          <Filter className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
+          <Filter className="absolute end-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
         </div>
 
         {/* Sort */}
@@ -135,12 +135,12 @@ export default function MarketPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pr-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            className="appearance-none bg-white border border-zinc-200 rounded-lg px-4 py-2.5 pe-8 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
-            <option value="marketCap">Market Cap</option>
-            <option value="price">Price</option>
-            <option value="change">24h Change</option>
-            <option value="volume">Volume</option>
+            <option value="marketCap">القيمة السوقية</option>
+            <option value="price">السعر</option>
+            <option value="change">التغير خلال 24 ساعة</option>
+            <option value="volume">حجم التداول</option>
           </select>
         </div>
       </div>

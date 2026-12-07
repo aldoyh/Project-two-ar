@@ -29,26 +29,26 @@ export function TokenTable({ tokens }: TokenTableProps) {
         <table className="w-full">
           <thead>
             <tr className="border-b border-zinc-200 bg-zinc-50/50">
-              <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+              <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                 Creator
               </th>
-              <th className="text-left text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+              <th className="text-start text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                 Category
               </th>
-              <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+              <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
                 Price
               </th>
-              <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                24h Change
+              <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                التغير خلال 24 ساعة
               </th>
-              <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                Volume
+              <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                حجم التداول
               </th>
-              <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                Market Cap
+              <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                القيمة السوقية
               </th>
-              <th className="text-right text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
-                Actions
+              <th className="text-end text-xs font-medium text-zinc-500 uppercase tracking-wider px-6 py-4">
+                الإجراءات
               </th>
             </tr>
           </thead>
@@ -73,12 +73,12 @@ export function TokenTable({ tokens }: TokenTableProps) {
                     {token.category}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-right">
+                <td className="px-6 py-4 text-end">
                   <span className="font-medium text-zinc-900">
                     {token.price}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-right">
+                <td className="px-6 py-4 text-end">
                   <div className="flex items-center justify-end gap-1">
                     {token.changePercent.startsWith("+") ? (
                       <TrendingUp className="h-4 w-4 text-green-600" />
@@ -96,15 +96,15 @@ export function TokenTable({ tokens }: TokenTableProps) {
                     </span>
                   </div>
                 </td>
-                <td className="px-6 py-4 text-right">
+                <td className="px-6 py-4 text-end">
                   <span className="text-sm text-zinc-600">{token.volume}</span>
                 </td>
-                <td className="px-6 py-4 text-right">
+                <td className="px-6 py-4 text-end">
                   <span className="text-sm text-zinc-600">
                     {token.marketCap}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-right">
+                <td className="px-6 py-4 text-end">
                   <div className="flex items-center justify-end gap-2">
                     <button className="rounded-lg bg-green-50 px-3 py-1.5 text-sm font-medium text-green-700 hover:bg-green-100 transition-colors">
                       Buy

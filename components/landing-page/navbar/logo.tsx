@@ -11,7 +11,7 @@ const Logo = () => (
     <Link href="/" className="flex items-center gap-3">
       <img
         src="/images/logo/logo-icon.png"
-        alt="Project-1 Logo"
+        alt="شعار Project-1"
         className="h-11 rounded-xl"
         loading="eager"
       />

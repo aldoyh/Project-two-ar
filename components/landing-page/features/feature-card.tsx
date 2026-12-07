@@ -27,7 +27,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
 
       {/* Text */}
-      <div className="absolute bottom-3 sm:bottom-4 lg:bottom-6 left-3 sm:left-4 lg:left-6 text-white p-4 sm:p-6 lg:p-8 xl:p-10 flex flex-col gap-3 sm:gap-4 lg:gap-5">
+      <div className="absolute bottom-3 sm:bottom-4 lg:bottom-6 start-3 sm:start-4 lg:start-6 text-white p-4 sm:p-6 lg:p-8 xl:p-10 flex flex-col gap-3 sm:gap-4 lg:gap-5">
         <img
           src={icon}
           alt={title}

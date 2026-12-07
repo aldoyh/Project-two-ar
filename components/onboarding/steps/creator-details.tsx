@@ -3,10 +3,10 @@ import { OnboardingFormData } from "@/lib/schemas/onboarding-schema";
 import { CustomFormField } from "@/components/ui/custom-form-field";
 
 const CATEGORIES = [
-  { label: "Artist", value: "artist" },
-  { label: "Musician", value: "musician" },
-  { label: "Developer", value: "developer" },
-  { label: "Entrepreneur", value: "entrepreneur" },
+  { label: "فنان", value: "artist" },
+  { label: "موسيقي", value: "musician" },
+  { label: "مطوّر", value: "developer" },
+  { label: "رائد أعمال", value: "entrepreneur" },
   // ...others
 ];
 
@@ -19,13 +19,13 @@ export const StepCreatorDetails = () => {
         <CustomFormField
           control={control}
           name="fullName"
-          label="Full Name"
-          placeholder="e.g. Jane Doe"
+          label="الاسم الكامل"
+          placeholder="مثال: جين دو"
         />
         <CustomFormField
           control={control}
           name="creatorHandle"
-          label="Handle"
+          label="اسم المستخدم"
           placeholder="janedoe"
         />
       </div>
@@ -33,26 +33,26 @@ export const StepCreatorDetails = () => {
       <CustomFormField
         control={control}
         name="category"
-        label="Category"
+        label="الفئة"
         fieldType="select"
         options={CATEGORIES}
-        placeholder="Select a category"
+        placeholder="اختر فئة"
       />
 
       <CustomFormField
         control={control}
         name="bio"
-        label="Bio"
+        label="السيرة الذاتية"
         fieldType="textarea"
-        placeholder="Tell your story..."
-        description="Min 50 characters"
+        placeholder="احكِ قصتك..."
+        description="50 حرفاً على الأقل"
       />
 
       <CustomFormField
         control={control}
         name="wallet"
-        label="Solana Wallet"
-        placeholder="Base58 public key..."
+        label="محفظة سولانا"
+        placeholder="المفتاح العام بصيغة Base58..."
         className="font-mono"
       />
     </div>

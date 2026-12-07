@@ -5,25 +5,25 @@ import { motion } from "motion/react";
 
 const STEPS = [
   {
-    title: "Initial Royalty Offering (IRO)",
+    title: "الطرح الأولي للعوائد (IRO)",
     icon: "/images/howitworks/rocket.png",
     step_image: "/images/howitworks/step1.png",
     description:
-      "Creators begin by launching a royalty-backed blockchain token through a structured Initial Royalty Offering (IRO). Early participants acquire the first tokens at a predefined price. A portion of the proceeds is released to the creator as upfront capital, while the remainder is locked into a reserve that initializes on-chain liquidity.",
+      "يبدأ المبدعون بإطلاق رمز بلوكتشين مدعوم بالعوائد عبر عملية طرح أولي منظمة (IRO). يشتري المشاركون الأوائل الرموز الأولى بسعر محدد مسبقاً. يُصرف جزء من العائدات للمبدع كرأس مال فوري، بينما يُحفظ الباقي في احتياطي يهيّئ السيولة على السلسلة.",
   },
   {
-    title: "Bonding Curve Liquidity Phase",
+    title: "مرحلة سيولة منحنى الربط",
     icon: "/images/howitworks/tbc.png",
     step_image: "/images/howitworks/step2.jpeg",
     description:
-      "After the IRO, the token enters a bonding-curve phase that provides automated, on-chain liquidity. Token prices adjust algorithmically based on supply and demand, with buys minting tokens and sells burning them. This phase ensures continuous liquidity without relying on external market makers.",
+      "بعد الطرح الأولي، يدخل الرمز مرحلة منحنى الربط التي توفر سيولة آلية على السلسلة. تتعدل الأسعار خوارزمياً وفق العرض والطلب، إذ تُنشئ عمليات الشراء رموزاً جديدة وتُحرق عمليات البيع رموزاً. تضمن هذه المرحلة سيولة مستمرة دون الاعتماد على صانعي السوق الخارجيين.",
   },
   {
-    title: "Orderbook Market Transition",
+    title: "الانتقال إلى سوق دفتر الأوامر",
     icon: "/images/howitworks/trading.png",
     step_image: "/images/howitworks/step3.jpeg",
     description:
-      "Once predefined maturity thresholds are reached, the token transitions from the bonding curve to an open orderbook market. At this stage, participants can trade freely with market-driven price discovery, while creators benefit from long-term participation tied to their ecosystem’s growth.",
+      "عند بلوغ حدود النضج المحددة مسبقاً، ينتقل الرمز من منحنى الربط إلى سوق مفتوح قائم على دفتر الأوامر. في هذه المرحلة يتداول المشاركون بحرية، وتتحدد الأسعار بحسب السوق، بينما يستفيد المبدعون من المشاركة طويلة الأجل المرتبطة بنمو منظومتهم.",
   },
 ];
 
@@ -43,16 +43,15 @@ const HowItWorks = () => {
       {/* LEFT SIDE */}
       <div className="w-full lg:w-[47%] p-6 sm:p-8 lg:p-12 flex flex-col gap-8 sm:gap-12 lg:gap-16 xl:gap-20">
         <h3 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-zinc-900 font-medium leading-tight">
-          <span className="text-zinc-600">So… How Does This Whole Thing </span>
-          Actually Work?
+          <span className="text-zinc-600">إذن… كيف يعمل هذا كله </span>
+          فعلاً؟
         </h3>
 
         <p className="text-zinc-500 text-base sm:text-lg font-semibold leading-relaxed">
-          Yes, it's fully on-chain, yes, liquidity is instant, and no, you don't
-          have to understand bonding curves to use it like an absolute pro.
+          نعم، كل شيء على السلسلة، ونعم، السيولة فورية، ولا، لست بحاجة إلى فهم منحنيات الربط لتستخدمه كمحترف.
         </p>
 
-        <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 pr-0 lg:pr-10 relative">
+        <div className="flex flex-col gap-3 sm:gap-4 lg:gap-5 pe-0 lg:pe-10 relative">
           {STEPS.map((step, index) => {
             const isActive = currentStep === index;
 
@@ -103,7 +102,7 @@ const HowItWorks = () => {
           <img
             src="/images/howitworks/bg.png"
             className="w-full h-full object-cover"
-            alt="How It Works Background"
+            alt="خلفية كيف يعمل"
             loading="lazy"
           />
           {/* Dark overlay for better text contrast */}
